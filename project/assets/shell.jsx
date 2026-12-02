@@ -21,7 +21,7 @@ const TOURS_SUB = [
 
 // ---------- Logo ----------
 function Logo({ width = 200, light = false }) {
-  const stroke = light ? "#D9B566" : "#C99A3F";
+  const stroke = light ? "var(--gold-400)" : "var(--gold-500)";
   return (
     <svg viewBox="0 0 380 64" width={width} aria-label="Asili Trails" style={{ display: "block" }}>
       <g fill="none" stroke={stroke} strokeWidth="2.4" strokeLinecap="round">
