@@ -6,50 +6,155 @@
    No data-theme = the original "Savanna Gold" palette.
    ============================================================ */
 
-/* ---------- 1. Obsidian & Champagne ----------
-   Near-black volcanic stone, champagne gold, bone ivory.
-   Quiet, gallery-like luxury. */
-html[data-theme="obsidian"] {
-  --forest-950: #0E0D0C;
-  --forest-900: #171615;
-  --forest-800: #201E1C;
-  --forest-700: #2E2B28;
-  --forest-600: #3D3935;
-
-  --teal-900: #24211E;
-  --teal-800: #2E2B28;
-  --teal-700: #3D3935;
-
-  --gold-600: #9C8152;
-  --gold-500: #CDB27E;
-  --gold-400: #DCC59A;
-  --gold-300: #E9DABC;
-  --gold-100: #F5EEE0;
-
-  --sage-700: #6E665B;
-  --sage-600: #82796C;
-  --sage-500: #958B7D;
-  --sage-400: #B3AA9C;
-  --sage-300: #CEC6B8;
-  --sage-200: #E2DDD3;
-
-  --cream-50: #FAF8F4;
-  --cream-100: #F1EDE5;
-  --cream-200: #E5DFD3;
-  --sand-300: #D3CABA;
-  --stone-500: #8A8379;
-  --stone-700: #4F4A44;
-  --ink-900: #161412;
-
-  --border-light: #E3DDD1;
-  --divider-on-dark: rgba(205, 178, 126, 0.22);
-  --overlay-photo: linear-gradient(180deg, rgba(14, 13, 12, 0) 38%, rgba(14, 13, 12, 0.82) 100%);
-  --overlay-photo-strong: linear-gradient(180deg, rgba(14, 13, 12, 0) 28%, rgba(14, 13, 12, 0.9) 100%);
-  --golden-hour: linear-gradient(150deg, #171615 0%, #3D3935 35%, #9C8152 68%, #DCC59A 100%);
-  --bush-dusk: linear-gradient(160deg, #0E0D0C 0%, #201E1C 50%, #4A4033 100%);
+/* ---------- 1. Asili Amber (single brand colour) ----------
+   Every tone is one warm amber-gold hue, from deep honey-brown to bright gold. */
+html[data-theme="brand"] {
+  --forest-950: #2A1C05;
+  --forest-900: #3A2707;
+  --forest-800: #4E340A;
+  --forest-700: #66450F;
+  --forest-600: #7F5716;
+  --teal-900: #45300A;
+  --teal-800: #5C410F;
+  --teal-700: #775617;
+  --gold-600: #B07A12;
+  --gold-500: #E0A526;
+  --gold-400: #F0BF4C;
+  --gold-300: #F7D88C;
+  --gold-100: #FDF1D2;
+  --sage-700: #8C6A2C;
+  --sage-600: #A07B36;
+  --sage-500: #B48C45;
+  --sage-400: #CDAA6C;
+  --sage-300: #E6CB95;
+  --sage-200: #F2E2BF;
+  --cream-50: #FFFAEE;
+  --cream-100: #FBF0D8;
+  --cream-200: #F3E2BC;
+  --sand-300: #E6CD99;
+  --stone-500: #8F7A52;
+  --stone-700: #5C4A28;
+  --ink-900: #2A1D07;
+  --border-light: #F0E0BC;
+  --divider-on-dark: rgba(240,191,76, 0.26);
+  --overlay-photo: linear-gradient(180deg, rgba(42,28,5, 0) 38%, rgba(42,28,5, 0.8) 100%);
+  --overlay-photo-strong: linear-gradient(180deg, rgba(42,28,5, 0) 28%, rgba(42,28,5, 0.88) 100%);
+  --golden-hour: linear-gradient(150deg, #3A2707 0%, #7F5716 34%, #E0A526 68%, #F7D88C 100%);
+  --bush-dusk: linear-gradient(160deg, #2A1C05 0%, #4E340A 48%, #775617 100%);
 }
 
-/* ---------- 2. Oxblood & Brass ----------
+/* ---------- 2. Dry Season ----------
+   Red laterite earth, bright straw gold, sun-bleached khaki grass. */
+html[data-theme="dry"] {
+  --forest-950: #2B140A;
+  --forest-900: #3B1C0E;
+  --forest-800: #4F2614;
+  --forest-700: #66331B;
+  --forest-600: #7E4224;
+  --teal-900: #47210F;
+  --teal-800: #5E2D16;
+  --teal-700: #7A3D1F;
+  --gold-600: #B8800F;
+  --gold-500: #F0B429;
+  --gold-400: #F7CA5A;
+  --gold-300: #FBDE96;
+  --gold-100: #FEF4D8;
+  --sage-700: #8F7A45;
+  --sage-600: #A48D54;
+  --sage-500: #B8A064;
+  --sage-400: #CDB988;
+  --sage-300: #E2D3AD;
+  --sage-200: #EFE5CC;
+  --cream-50: #FCF6EA;
+  --cream-100: #F6EAD2;
+  --cream-200: #ECD9B4;
+  --sand-300: #DFC28E;
+  --stone-500: #8E7558;
+  --stone-700: #5E4530;
+  --ink-900: #2B1A0E;
+  --border-light: #EBDAB8;
+  --divider-on-dark: rgba(247,202,90, 0.26);
+  --overlay-photo: linear-gradient(180deg, rgba(43,20,10, 0) 38%, rgba(43,20,10, 0.8) 100%);
+  --overlay-photo-strong: linear-gradient(180deg, rgba(43,20,10, 0) 28%, rgba(43,20,10, 0.88) 100%);
+  --golden-hour: linear-gradient(150deg, #3B1C0E 0%, #7E4224 34%, #F0B429 68%, #FBDE96 100%);
+  --bush-dusk: linear-gradient(160deg, #2B140A 0%, #4F2614 48%, #7A3D1F 100%);
+}
+
+/* ---------- 3. Green Season ----------
+   Vivid rain-season green, fresh leaf, bright sun-yellow. */
+html[data-theme="green"] {
+  --forest-950: #04261A;
+  --forest-900: #063523;
+  --forest-800: #0A4A30;
+  --forest-700: #0F5F3E;
+  --forest-600: #17764D;
+  --teal-900: #07402B;
+  --teal-800: #0D5638;
+  --teal-700: #146E48;
+  --gold-600: #A88A0E;
+  --gold-500: #E9C433;
+  --gold-400: #F3D664;
+  --gold-300: #F8E79F;
+  --gold-100: #FDF8DA;
+  --sage-700: #3F8A55;
+  --sage-600: #4E9E63;
+  --sage-500: #62B074;
+  --sage-400: #8CC898;
+  --sage-300: #B6DDBC;
+  --sage-200: #D6EDD9;
+  --cream-50: #F8FBF4;
+  --cream-100: #EEF5E6;
+  --cream-200: #DDEACF;
+  --sand-300: #C9DCB4;
+  --stone-500: #6F806F;
+  --stone-700: #3D4F42;
+  --ink-900: #0E2118;
+  --border-light: #D9E7CB;
+  --divider-on-dark: rgba(243,214,100, 0.26);
+  --overlay-photo: linear-gradient(180deg, rgba(4,38,26, 0) 38%, rgba(4,38,26, 0.8) 100%);
+  --overlay-photo-strong: linear-gradient(180deg, rgba(4,38,26, 0) 28%, rgba(4,38,26, 0.88) 100%);
+  --golden-hour: linear-gradient(150deg, #063523 0%, #17764D 34%, #E9C433 68%, #F8E79F 100%);
+  --bush-dusk: linear-gradient(160deg, #04261A 0%, #0A4A30 48%, #146E48 100%);
+}
+
+/* ---------- 4. Garnet & Gold ----------
+   Saturated garnet red, rich gold, soft rose. A brighter sibling of Oxblood. */
+html[data-theme="garnet"] {
+  --forest-950: #2A0509;
+  --forest-900: #3C070D;
+  --forest-800: #560B14;
+  --forest-700: #70121C;
+  --forest-600: #8C1B26;
+  --teal-900: #47080F;
+  --teal-800: #620E18;
+  --teal-700: #7E1722;
+  --gold-600: #A87B1C;
+  --gold-500: #E3B048;
+  --gold-400: #EEC871;
+  --gold-300: #F6DFA6;
+  --gold-100: #FCF3DC;
+  --sage-700: #9A5560;
+  --sage-600: #B06672;
+  --sage-500: #C27985;
+  --sage-400: #D79DA6;
+  --sage-300: #EAC3C8;
+  --sage-200: #F4DFE1;
+  --cream-50: #FDF8F4;
+  --cream-100: #F8EDE5;
+  --cream-200: #F0DDD0;
+  --sand-300: #E2C6B2;
+  --stone-500: #8F7570;
+  --stone-700: #5C4340;
+  --ink-900: #2A0F12;
+  --border-light: #EEDCCF;
+  --divider-on-dark: rgba(238,200,113, 0.26);
+  --overlay-photo: linear-gradient(180deg, rgba(42,5,9, 0) 38%, rgba(42,5,9, 0.8) 100%);
+  --overlay-photo-strong: linear-gradient(180deg, rgba(42,5,9, 0) 28%, rgba(42,5,9, 0.88) 100%);
+  --golden-hour: linear-gradient(150deg, #3C070D 0%, #8C1B26 34%, #E3B048 68%, #F6DFA6 100%);
+  --bush-dusk: linear-gradient(160deg, #2A0509 0%, #560B14 48%, #7E1722 100%);
+}
+
+/* ---------- 5. Oxblood & Brass ----------
    Deep oxblood leather, antique brass, warm parchment.
    Old-world safari lodge, rich and dramatic. */
 html[data-theme="oxblood"] {
@@ -92,133 +197,42 @@ html[data-theme="oxblood"] {
   --bush-dusk: linear-gradient(160deg, #1C0A0C 0%, #3B1519 48%, #6B4A26 100%);
 }
 
-/* ---------- 3. Midnight & Copper ----------
-   Inky night-sky navy, burnished copper, pearl.
-   Serengeti after dark: modern and striking. */
-html[data-theme="midnight"] {
-  --forest-950: #0A0F1A;
-  --forest-900: #111827;
-  --forest-800: #182236;
-  --forest-700: #243049;
-  --forest-600: #323F5B;
 
-  --teal-900: #1E2A40;
-  --teal-800: #263452;
-  --teal-700: #33446A;
-
-  --gold-600: #A45E38;
-  --gold-500: #C98058;
-  --gold-400: #DCA17E;
-  --gold-300: #EBC4AB;
-  --gold-100: #F7E7DC;
-
-  --sage-700: #5B6781;
-  --sage-600: #6D7A95;
-  --sage-500: #7F8CA6;
-  --sage-400: #A1ACC2;
-  --sage-300: #C3CBDA;
-  --sage-200: #DDE2EB;
-
-  --cream-50: #F9F8F6;
-  --cream-100: #F1EFEB;
-  --cream-200: #E4E1DB;
-  --sand-300: #D2CEC6;
-  --stone-500: #7F8290;
-  --stone-700: #474B58;
-  --ink-900: #141824;
-
-  --border-light: #E1DED8;
-  --divider-on-dark: rgba(201, 128, 88, 0.26);
-  --overlay-photo: linear-gradient(180deg, rgba(10, 15, 26, 0) 38%, rgba(10, 15, 26, 0.82) 100%);
-  --overlay-photo-strong: linear-gradient(180deg, rgba(10, 15, 26, 0) 28%, rgba(10, 15, 26, 0.9) 100%);
-  --golden-hour: linear-gradient(150deg, #111827 0%, #323F5B 36%, #C98058 70%, #EBC4AB 100%);
-  --bush-dusk: linear-gradient(160deg, #0A0F1A 0%, #182236 50%, #5A3B33 100%);
-}
-
-/* ---------- 4. Malachite & Gold ----------
-   Deep jewel-toned malachite green, bright antique gold, celadon.
-   Saturated, regal, unmistakably African luxury. */
-html[data-theme="malachite"] {
-  --forest-950: #051F1B;
-  --forest-900: #082A25;
-  --forest-800: #0C3A33;
-  --forest-700: #134B42;
-  --forest-600: #1C5E53;
-
-  --teal-900: #0F4239;
-  --teal-800: #134B42;
-  --teal-700: #1C5E53;
-
-  --gold-600: #9E7A22;
-  --gold-500: #D1A845;
-  --gold-400: #E2C374;
-  --gold-300: #EEDAA6;
-  --gold-100: #F9F0D9;
-
-  --sage-700: #4F7A6E;
-  --sage-600: #5E8C7F;
-  --sage-500: #6F9D90;
-  --sage-400: #96BAAE;
-  --sage-300: #BBD3CB;
-  --sage-200: #D8E6E0;
-
-  --cream-50: #FAF9F3;
-  --cream-100: #F2EFE3;
-  --cream-200: #E6E1CF;
-  --sand-300: #D5CDB4;
-  --stone-500: #7D8278;
-  --stone-700: #47504A;
-  --ink-900: #101D19;
-
-  --border-light: #E2DECD;
-  --divider-on-dark: rgba(226, 195, 116, 0.24);
-  --overlay-photo: linear-gradient(180deg, rgba(5, 31, 27, 0) 38%, rgba(5, 31, 27, 0.8) 100%);
-  --overlay-photo-strong: linear-gradient(180deg, rgba(5, 31, 27, 0) 28%, rgba(5, 31, 27, 0.88) 100%);
-  --golden-hour: linear-gradient(150deg, #082A25 0%, #1C5E53 34%, #D1A845 68%, #EEDAA6 100%);
-  --bush-dusk: linear-gradient(160deg, #051F1B 0%, #0C3A33 48%, #5C5A22 100%);
-}
-
-/* ---------- 5. Espresso & Terracotta ----------
-   Dark roasted espresso, burnt-sienna terracotta, olive, sun-baked sand.
-   Earthy, warm, boutique-hotel feel. */
-html[data-theme="terracotta"] {
-  --forest-950: #17100C;
-  --forest-900: #211813;
-  --forest-800: #2E221B;
-  --forest-700: #3F3026;
-  --forest-600: #533F32;
-
-  --teal-900: #382A21;
-  --teal-800: #43332A;
-  --teal-700: #5A4537;
-
-  --gold-600: #A4512D;
-  --gold-500: #C8693F;
-  --gold-400: #DB8C63;
-  --gold-300: #EBB596;
-  --gold-100: #F8E3D6;
-
-  --sage-700: #6E6E46;
-  --sage-600: #828256;
-  --sage-500: #949467;
-  --sage-400: #B1B08A;
-  --sage-300: #CDCBAE;
-  --sage-200: #E3E1CF;
-
-  --cream-50: #FBF7F0;
-  --cream-100: #F4EBDD;
-  --cream-200: #EADBC6;
-  --sand-300: #DCC5A6;
-  --stone-500: #8D7C6C;
-  --stone-700: #584A3E;
-  --ink-900: #22180F;
-
-  --border-light: #E8D9C4;
-  --divider-on-dark: rgba(219, 140, 99, 0.26);
-  --overlay-photo: linear-gradient(180deg, rgba(23, 16, 12, 0) 38%, rgba(23, 16, 12, 0.8) 100%);
-  --overlay-photo-strong: linear-gradient(180deg, rgba(23, 16, 12, 0) 28%, rgba(23, 16, 12, 0.88) 100%);
-  --golden-hour: linear-gradient(150deg, #211813 0%, #533F32 34%, #C8693F 68%, #EBB596 100%);
-  --bush-dusk: linear-gradient(160deg, #17100C 0%, #2E221B 48%, #6E5A2E 100%);
+/* ---------- 6. Merlot & Saffron ----------
+   Deep merlot wine, glowing saffron orange, mauve. Same drama as Oxblood. */
+html[data-theme="merlot"] {
+  --forest-950: #1E0816;
+  --forest-900: #2C0C21;
+  --forest-800: #3F1230;
+  --forest-700: #561A42;
+  --forest-600: #6E2455;
+  --teal-900: #360F29;
+  --teal-800: #4A1538;
+  --teal-700: #631E4B;
+  --gold-600: #B8650E;
+  --gold-500: #F08A24;
+  --gold-400: #F6A856;
+  --gold-300: #FAC892;
+  --gold-100: #FEEBD7;
+  --sage-700: #8A5A7C;
+  --sage-600: #9E6B8F;
+  --sage-500: #B07FA1;
+  --sage-400: #C9A2BD;
+  --sage-300: #E0C6D8;
+  --sage-200: #EFE0EA;
+  --cream-50: #FCF8F5;
+  --cream-100: #F6EEE9;
+  --cream-200: #ECDDD6;
+  --sand-300: #DCC6BB;
+  --stone-500: #887480;
+  --stone-700: #574250;
+  --ink-900: #241020;
+  --border-light: #EADCD5;
+  --divider-on-dark: rgba(246,168,86, 0.26);
+  --overlay-photo: linear-gradient(180deg, rgba(30,8,22, 0) 38%, rgba(30,8,22, 0.8) 100%);
+  --overlay-photo-strong: linear-gradient(180deg, rgba(30,8,22, 0) 28%, rgba(30,8,22, 0.88) 100%);
+  --golden-hour: linear-gradient(150deg, #2C0C21 0%, #6E2455 34%, #F08A24 68%, #FAC892 100%);
+  --bush-dusk: linear-gradient(160deg, #1E0816 0%, #3F1230 48%, #631E4B 100%);
 }
 
 /* Smooth cross-fade when switching */
