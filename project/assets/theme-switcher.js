@@ -7,11 +7,12 @@
 (function () {
   var THEMES = [
     { id: "savanna", name: "Savanna Gold", note: "Original: olive bush and amber", swatch: ["#36433A", "#C99A3F"] },
-    { id: "obsidian", name: "Obsidian & Champagne", note: "Black stone, champagne gold", swatch: ["#201E1C", "#CDB27E"] },
+    { id: "brand", name: "Asili Amber", note: "One brand colour, all amber-gold", swatch: ["#4E340A", "#E0A526"] },
+    { id: "dry", name: "Dry Season", note: "Red earth, straw gold, khaki", swatch: ["#4F2614", "#F0B429"] },
+    { id: "green", name: "Green Season", note: "Lush green, sun yellow", swatch: ["#0A4A30", "#E9C433"] },
+    { id: "garnet", name: "Garnet & Gold", note: "Bright garnet red, rich gold", swatch: ["#560B14", "#E3B048"] },
     { id: "oxblood", name: "Oxblood & Brass", note: "Lodge leather, antique brass", swatch: ["#3B1519", "#C0924A"] },
-    { id: "midnight", name: "Midnight & Copper", note: "Night-sky navy, copper", swatch: ["#182236", "#C98058"] },
-    { id: "malachite", name: "Malachite & Gold", note: "Jewel green, bright gold", swatch: ["#0C3A33", "#D1A845"] },
-    { id: "terracotta", name: "Espresso & Terracotta", note: "Espresso, sienna, olive", swatch: ["#2E221B", "#C8693F"] }
+    { id: "merlot", name: "Merlot & Saffron", note: "Wine, glowing saffron", swatch: ["#3F1230", "#F08A24"] }
   ];
   var KEY = "asili-theme";
   var root = document.documentElement;
