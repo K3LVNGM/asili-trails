@@ -1,0 +1,19 @@
+---
+import Icon from "./Icon.astro";
+import { waLink } from "../data/site";
+interface Props { title?: string; text?: string; eyebrow?: string }
+const { title = "Ready to plan your trip?", text = "Tell us your dates and ideas — a local specialist will reply within 24 hours with a tailor-made plan. No obligation.", eyebrow = "start your journey" } = Astro.props;
+---
+<section class="section tight bg-sage">
+  <div class="container row" style="justify-content: space-between; gap: 32px">
+    <div class="stack" style="gap:8px; max-width: 640px">
+      <div class="script">{eyebrow}</div>
+      <h2 class="h-section" style="color:#fff">{title}</h2>
+      <p style="color: rgba(255,255,255,0.92)">{text}</p>
+    </div>
+    <div class="row">
+      <a href="/plan-your-trip/" class="btn btn-primary btn-lg">Plan my trip</a>
+      <a href={waLink()} class="btn btn-ghost-light btn-lg" target="_blank" rel="noopener"><Icon name="whatsapp" size={18} />WhatsApp</a>
+    </div>
+  </div>
+</section>

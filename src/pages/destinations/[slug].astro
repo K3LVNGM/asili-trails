@@ -1,0 +1,47 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import TourCard from "../../components/TourCard.astro";
+import CtaStrip from "../../components/CtaStrip.astro";
+import Icon from "../../components/Icon.astro";
+import { img } from "../../data/photos";
+import { DESTINATIONS, type Destination } from "../../data/catalog";
+import { TOURS } from "../../data/tours";
+
+export function getStaticPaths() {
+  return DESTINATIONS.map((d) => ({ params: { slug: d.slug }, props: { d } }));
+}
+interface Props { d: Destination }
+const { d } = Astro.props;
+const tours = TOURS.filter((t) => t.destinations.includes(d.slug));
+---
+<Base title={`${d.name} — safaris & travel guide`} description={d.summary} image={d.photo} transparentHeader>
+  <PageHero title={d.name} eyebrow={d.kicker.toLowerCase()} photo={d.photo} sub={d.summary} crumbs={[["Home", "/"], ["Destinations", "/destinations/"], [d.name]]} />
+  <section class="section">
+    <div class="container split">
+      <div class="stack" style="gap:20px">
+        <div class="prose stack">{d.body.map((p) => <p class="lead">{p}</p>)}</div>
+        <h2 class="h-sub" style="margin-top:20px">What you might see</h2>
+        <div class="tags">{d.wildlife.map((w) => <span class="tag">{w}</span>)}</div>
+        <div class="media" style="aspect-ratio:16/9; overflow:hidden; border-radius:var(--radius-md); margin-top:20px"><img src={img(d.photo, 1200)} alt={d.name} loading="lazy" style="width:100%;height:100%;object-fit:cover" /></div>
+      </div>
+      <aside class="card aside-card">
+        <div class="eyebrow">At a glance</div>
+        <div class="stack" style="gap:0">
+          {d.facts.map(([k, v]) => <div class="row" style="justify-content:space-between; padding:12px 0; border-bottom:1px solid var(--border-light)"><span class="muted">{k}</span><strong style="color:var(--text-strong); text-align:right">{v}</strong></div>)}
+        </div>
+        <a href="/plan-your-trip/" class="btn btn-primary btn-block">Plan a trip here</a>
+        <a href={`/tours/?dest=${d.slug}`} class="link">See all {tours.length} trips <Icon name="arrowRight" size={14} /></a>
+      </aside>
+    </div>
+  </section>
+  {tours.length > 0 && (
+    <section class="section bg-warm">
+      <div class="container">
+        <div class="section-head"><div class="script">trips that visit</div><h2 class="h-section">{d.name.replace(/ National Park$/, "")} tours</h2></div>
+        <div class="grid grid-3">{tours.slice(0, 6).map((t) => <TourCard tour={t} />)}</div>
+      </div>
+    </section>
+  )}
+  <CtaStrip />
+</Base>

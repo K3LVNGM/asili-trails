@@ -1,0 +1,11 @@
+---
+interface Props { eyebrow?: string; title: string; intro?: string; left?: boolean; level?: "h1" | "h2" }
+const { eyebrow, title, intro, left = false, level = "h2" } = Astro.props;
+const H = level;
+---
+<div class:list={["section-head", { left }]}>
+  {eyebrow && <div class="script">{eyebrow}</div>}
+  <H class="h-section">{title}</H>
+  {intro && <p>{intro}</p>}
+  <slot />
+</div>

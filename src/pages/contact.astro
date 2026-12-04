@@ -1,0 +1,32 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import EnquiryForm from "../components/EnquiryForm.astro";
+import Icon from "../components/Icon.astro";
+import { SITE, waLink } from "../data/site";
+---
+<Base title="Contact us" description="Talk to our team in Arusha by WhatsApp, phone or email, or send an enquiry for a free tailor-made quote." image="acacia2" transparentHeader>
+  <PageHero title="Contact us" eyebrow="we'd love to hear from you" photo="acacia2" crumbs={[["Home", "/"], ["Contact"]]} sub="Questions, ideas or ready to book — our team in Arusha replies within 24 hours, usually much sooner." />
+  <section class="section bg-warm">
+    <div class="container split">
+      <div class="card" style="padding:40px">
+        <h2 class="h-sub" style="margin-bottom:24px">Send us a message</h2>
+        <EnquiryForm id="contact-form" />
+      </div>
+      <aside class="stack aside-card" style="gap:22px">
+        <div class="card stack" style="gap:18px">
+          <div class="eyebrow">Get in touch</div>
+          <a href={waLink()} target="_blank" rel="noopener" class="row" style="flex-wrap:nowrap"><span class="icon-well" style="width:48px;height:48px"><Icon name="whatsapp" size={22} /></span><span><strong style="color:var(--text-strong)">WhatsApp</strong><br /><span class="muted">Fastest way to reach us</span></span></a>
+          <a href={SITE.phoneHref} class="row" style="flex-wrap:nowrap"><span class="icon-well" style="width:48px;height:48px"><Icon name="phone" size={22} /></span><span><strong style="color:var(--text-strong)">{SITE.phone}</strong><br /><span class="muted">{SITE.hours}</span></span></a>
+          <a href={`mailto:${SITE.email}`} class="row" style="flex-wrap:nowrap"><span class="icon-well" style="width:48px;height:48px"><Icon name="mail" size={22} /></span><span><strong style="color:var(--text-strong)">{SITE.email}</strong><br /><span class="muted">We reply within 24 hours</span></span></a>
+          <div class="row" style="flex-wrap:nowrap"><span class="icon-well" style="width:48px;height:48px"><Icon name="pin" size={22} /></span><span><strong style="color:var(--text-strong)">Our office</strong><br /><span class="muted">{SITE.address}</span></span></div>
+        </div>
+        <div class="card stack" style="gap:10px">
+          <div class="eyebrow">Want a full itinerary?</div>
+          <p style="font: var(--body-sm)">Use our trip planner to tell us about dates, budget and interests in a few clicks.</p>
+          <a href="/plan-your-trip/" class="btn btn-primary btn-block">Plan my trip</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Base>

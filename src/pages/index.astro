@@ -1,0 +1,209 @@
+---
+import Base from "../layouts/Base.astro";
+import SectionHead from "../components/SectionHead.astro";
+import TourCard from "../components/TourCard.astro";
+import Tile from "../components/Tile.astro";
+import ReviewCard from "../components/ReviewCard.astro";
+import CtaStrip from "../components/CtaStrip.astro";
+import Icon from "../components/Icon.astro";
+import { img, srcset } from "../data/photos";
+import { TOURS } from "../data/tours";
+import { STYLES, DESTINATIONS, REVIEWS } from "../data/catalog";
+import { POSTS, fmtDate } from "../data/posts";
+
+const featured = TOURS.filter((t) => t.featured).slice(0, 4);
+const styleTiles = ["migration", "honeymoon", "family", "beach", "budget", "trekking"].map((s) => STYLES.find((x) => x.slug === s)!);
+const kili = TOURS.filter((t) => t.category === "kilimanjaro");
+const why = [
+  ["compass", "Local experts", "We live and work in Arusha. Our guides grew up here and know these parks season by season."],
+  ["users", "Always private", "Your own vehicle and guide on every safari, so you set the pace and change plans as you go."],
+  ["leaf", "Responsible", "Fair pay for crews and porters, local suppliers, and respect for wildlife on every trip."],
+  ["shield", "Looked after", "Clear prices, a named contact before you travel and 24/7 support on the ground."],
+] as const;
+const steps = [
+  ["Tell us your plans", "Share your dates, budget and what you'd love to see."],
+  ["Get a tailored quote", "Within 24 hours, a specialist sends an itinerary and a clear price."],
+  ["Refine it together", "Adjust lodges, parks and pace until it's exactly right."],
+  ["Travel with us", "Meet your guide at the airport — we handle everything from there."],
+];
+---
+<Base title="Asili Trails — Tanzania Safaris, Kilimanjaro Climbs & Zanzibar Holidays" transparentHeader>
+  <section class="hero">
+    <img class="hero-img" src={img("heroJeep", 2000)} srcset={srcset("heroJeep", [800, 1200, 1600, 2200])} sizes="100vw" alt="Safari vehicle on the savanna at golden hour" fetchpriority="high" />
+    <div class="hero-inner">
+      <div class="script">your wild Tanzania, beautifully</div>
+      <h1>Wake the wild within you</h1>
+      <p class="lead">Private safaris, Kilimanjaro climbs and Zanzibar escapes — planned and guided by a local team who know every trail.</p>
+      <div class="row center">
+        <a href="/plan-your-trip/" class="btn btn-primary btn-lg">Plan my trip</a>
+        <a href="/tours/" class="btn btn-ghost-light btn-lg">Browse tours <Icon name="arrowRight" size={16} /></a>
+      </div>
+      <div class="hero-badges">
+        <span><Icon name="users" size={16} />Private trips</span>
+        <span><Icon name="clock" size={16} />Reply within 24h</span>
+        <span><Icon name="pin" size={16} />Based in Arusha</span>
+      </div>
+    </div>
+  </section>
+
+  <form class="trip-search" action="/tours/" method="get" aria-label="Find a trip">
+    <div class="field">
+      <label for="s-dest">Destination</label>
+      <select class="select" id="s-dest" name="dest">
+        <option value="">Anywhere in Tanzania</option>
+        {DESTINATIONS.map((d) => <option value={d.slug}>{d.name}</option>)}
+      </select>
+    </div>
+    <div class="field">
+      <label for="s-style">Experience</label>
+      <select class="select" id="s-style" name="style">
+        <option value="">Any experience</option>
+        {STYLES.map((s) => <option value={s.slug}>{s.name}</option>)}
+      </select>
+    </div>
+    <div class="field">
+      <label for="s-dur">Duration</label>
+      <select class="select" id="s-dur" name="duration">
+        <option value="">Any length</option>
+        <option value="short">1 – 4 days</option>
+        <option value="mid">5 – 7 days</option>
+        <option value="long">8+ days</option>
+      </select>
+    </div>
+    <button class="btn btn-primary" type="submit"><Icon name="search" size={16} />Find trips</button>
+  </form>
+
+  <section class="section">
+    <div class="container split even" style="gap:64px">
+      <div class="stack" style="gap:18px">
+        <div class="script">karibu — welcome</div>
+        <h2 class="h-section">Tanzania, planned by the people who live here</h2>
+        <p class="lead">Asili means "origin" in Swahili. We're a Tanzanian team in Arusha, and every trip we plan starts with a conversation about what you want to see and how you like to travel.</p>
+        <p>From the Great Migration in the Serengeti to sunrise on Kilimanjaro and the white sand of Zanzibar, we design each trip around you, then look after you from the moment you land.</p>
+        <div class="row" style="margin-top:8px"><a href="/about/" class="link">About us <Icon name="arrowRight" size={14} /></a></div>
+      </div>
+      <div class="grid grid-2" style="gap:8px">
+        <div class="media" style="aspect-ratio:3/4; overflow:hidden"><img src={img("lions", 700)} alt="Lionesses walking through dry grass" loading="lazy" style="width:100%;height:100%;object-fit:cover" /></div>
+        <div class="media" style="aspect-ratio:3/4; overflow:hidden; margin-top:48px"><img src={img("kili", 700)} alt="Snow-capped Kilimanjaro above the clouds" loading="lazy" style="width:100%;height:100%;object-fit:cover" /></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight bg-darker">
+    <div class="container stats">
+      <div class="stat"><strong>{TOURS.length}</strong><span>Ready-made itineraries</span></div>
+      <div class="stat"><strong>{DESTINATIONS.length}</strong><span>Parks & regions</span></div>
+      <div class="stat"><strong>24h</strong><span>Quote turnaround</span></div>
+      <div class="stat"><strong>100%</strong><span>Private safaris</span></div>
+    </div>
+  </section>
+
+  <section class="section bg-warm">
+    <div class="container">
+      <SectionHead eyebrow="simply inspiring" title="Popular tours" intro="Our most-loved trips. Each one is a starting point — we'll tailor it to your dates, budget and interests." />
+      <div class="grid grid-4">{featured.map((t) => <TourCard tour={t} />)}</div>
+      <div class="row center mt-lg"><a href="/tours/" class="btn btn-secondary">View all {TOURS.length} tours</a></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionHead eyebrow="ways to explore" title="Find your kind of trip" />
+      <div class="grid grid-3 tight">
+        {styleTiles.map((s) => <Tile href={`/safaris/${s.slug}/`} photo={s.photo} name={s.name} kicker={s.kicker} shape="wide" />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-dark">
+    <div class="container">
+      <SectionHead eyebrow="your adventure, our expertise" title="Why travel with Asili Trails" />
+      <div class="grid grid-4">
+        {why.map(([icon, t, d]) => (
+          <div class="feature"><span class="icon-well"><Icon name={icon} size={28} /></span><h3>{t}</h3><p>{d}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionHead eyebrow="discover the wild" title="Where we go" intro="The parks, mountains and islands we know best — and the trips that link them together." />
+      <div class="grid grid-3 tight">
+        {DESTINATIONS.slice(0, 6).map((d) => <Tile href={`/destinations/${d.slug}/`} photo={d.photo} name={d.name.replace(/ National Park$/, "")} kicker={d.kicker} />)}
+      </div>
+      <div class="row center mt-lg"><a href="/destinations/" class="btn btn-secondary">All destinations</a></div>
+    </div>
+  </section>
+
+  <section class="section bg-warm">
+    <div class="container split even" style="gap:64px">
+      <div class="media" style="aspect-ratio:4/5; overflow:hidden; border-radius: var(--radius-md)"><img src={img("kili", 1000)} alt="Kilimanjaro's summit glaciers" loading="lazy" style="width:100%;height:100%;object-fit:cover" /></div>
+      <div class="stack" style="gap:18px">
+        <div class="script">roof of africa</div>
+        <h2 class="h-section">Climb Kilimanjaro</h2>
+        <p class="lead">Licensed mountain guides, twice-daily health checks and fairly paid crews. Choose the route that suits you.</p>
+        <div class="stack" style="gap:0; margin-top:8px">
+          {kili.map((t) => (
+            <a href={`/tours/${t.slug}/`} class="row" style="justify-content:space-between; padding:16px 0; border-top:1px solid var(--border-light)">
+              <span><strong style="color:var(--text-strong)">{t.title.replace(/^\d+-Day /, "")}</strong><br /><span class="muted" style="font: var(--body-sm)">{t.days} days · {t.level}</span></span>
+              <Icon name="arrowRight" size={18} />
+            </a>
+          ))}
+        </div>
+        <div class="row"><a href="/kilimanjaro/" class="btn btn-primary">Compare routes</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionHead eyebrow="in their words" title="Guest stories" />
+      <div class="grid grid-3">{REVIEWS.slice(0, 3).map((r) => <ReviewCard r={r} />)}</div>
+      <div class="row center mt-lg"><a href="/reviews/" class="btn btn-secondary">Read more reviews</a></div>
+    </div>
+  </section>
+
+  <section class="section bg-dark">
+    <div class="container">
+      <SectionHead eyebrow="simple & personal" title="How it works" />
+      <div class="grid grid-4" style="gap:32px">
+        {steps.map(([t, d], i) => (
+          <div class="feature"><span class="step-num">{i + 1}</span><h3>{t}</h3><p>{d}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="banner">
+    <img src={img("acacia", 2000)} alt="" loading="lazy" />
+    <div class="banner-inner">
+      <Icon name="award" size={44} class="gold" />
+      <div class="script">travel that gives back</div>
+      <h2 class="h-section">The wild is worth more alive</h2>
+      <p>Park fees from every safari fund Tanzania's protected areas. We add to that by working with local suppliers, paying our crews fairly and supporting community projects near the parks we visit.</p>
+      <a href="/about/#responsible" class="btn btn-secondary btn-lg">Our approach</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionHead eyebrow="always astonishing" title="From the journal" intro="Practical advice and stories from our guides and planners." />
+      <div class="grid grid-3">
+        {POSTS.slice(0, 3).map((p) => (
+          <a href={`/blog/${p.slug}/`} class="post-card">
+            <div class="media"><img src={img(p.photo, 800)} alt="" loading="lazy" /></div>
+            <div class="post-meta"><span class="cat">{p.cat}</span><span>{fmtDate(p.date)}</span><span>{p.read}</span></div>
+            <h3>{p.title}</h3>
+            <p class="muted">{p.excerpt}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaStrip />
+</Base>
+<style>
+  .banner :global(.gold) { color: var(--gold-300); }
+</style>

@@ -1,0 +1,55 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import SectionHead from "../components/SectionHead.astro";
+import TourCard from "../components/TourCard.astro";
+import CtaStrip from "../components/CtaStrip.astro";
+import Icon from "../components/Icon.astro";
+import { img } from "../data/photos";
+import { TOURS } from "../data/tours";
+
+const trips = TOURS.filter((t) => t.destinations.includes("zanzibar"));
+const areas = [
+  ["Stone Town", "The historic heart of the island: carved doors, markets, rooftop sunsets and the Forodhani night market.", "zanzibar"],
+  ["North coast · Nungwi & Kendwa", "Beaches you can swim from at any tide, lively bars and the best sunsets on the island.", "coast"],
+  ["East coast · Paje & Matemwe", "Quieter, with long tidal lagoons, kite-surfing and boutique hideaways.", "underwater"],
+] as const;
+const things = [
+  ["compass", "Stone Town walking tour"], ["leaf", "Spice farm visit"], ["sun", "Sunset dhow cruise"],
+  ["binoculars", "Snorkelling at Mnemba Atoll"], ["paw", "Red colobus monkeys at Jozani Forest"], ["camera", "Prison Island giant tortoises"],
+] as const;
+---
+<Base title="Zanzibar holidays & beach extensions" description="Stone Town, spice farms, snorkelling and white-sand beaches. Zanzibar on its own or after your safari or Kilimanjaro climb." image="zanzibar" transparentHeader>
+  <PageHero title="Zanzibar" eyebrow="the spice islands" photo="zanzibar" minHeight={560} crumbs={[["Home", "/"], ["Zanzibar"]]} sub="White sand, turquoise water and centuries of Swahili history — the perfect end to a safari or climb." />
+
+  <section class="section">
+    <div class="container">
+      <SectionHead eyebrow="where to stay" title="Three sides of the island" />
+      <div class="grid grid-3">
+        {areas.map(([t, d, p]) => (
+          <div class="stack" style="gap:14px">
+            <div class="media" style="aspect-ratio:4/3; overflow:hidden; border-radius:var(--radius-md)"><img src={img(p, 800)} alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover" /></div>
+            <h3 class="h-card">{t}</h3><p>{d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-dark">
+    <div class="container">
+      <SectionHead eyebrow="beyond the beach" title="Things to do" />
+      <div class="grid grid-3" style="gap:32px">
+        {things.map(([i, t]) => <div class="feature" style="flex-direction:row; align-items:center"><span class="icon-well"><Icon name={i} size={26} /></span><h3>{t}</h3></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-warm">
+    <div class="container">
+      <SectionHead eyebrow="bush & beach" title="Zanzibar trips" intro="Zanzibar on its own, or combined with a safari. A short flight connects the island with Arusha and the parks." />
+      <div class="grid grid-3">{trips.map((t) => <TourCard tour={t} />)}</div>
+    </div>
+  </section>
+  <CtaStrip />
+</Base>

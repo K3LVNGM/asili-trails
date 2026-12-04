@@ -1,0 +1,120 @@
+---
+import Logo from "./Logo.astro";
+import Icon from "./Icon.astro";
+import { SITE, waLink } from "../data/site";
+import { STYLES, DESTINATIONS } from "../data/catalog";
+import { TOURS } from "../data/tours";
+
+interface Props { transparent?: boolean }
+const { transparent = false } = Astro.props;
+const path = Astro.url.pathname;
+const is = (p: string) => (p !== "/" && path.startsWith(p) ? "page" : undefined);
+
+const safariStyles = ["migration", "classic", "honeymoon", "family", "budget", "luxury", "beach", "photography"]
+  .map((s) => STYLES.find((x) => x.slug === s)!)
+  .map((s) => [s.name.replace(/ Safaris?$/, ""), `/safaris/${s.slug}/`]);
+const kili = TOURS.filter((t) => t.category === "kilimanjaro").map((t) => [t.title.replace(/^\d+-Day (Kilimanjaro: )?/, ""), `/tours/${t.slug}/`, `${t.days} days`]);
+
+type Col = { title: string; links: (string[])[] };
+const MENU: { label: string; href: string; cols?: Col[] }[] = [
+  { label: "Safaris", href: "/tours/?category=safari", cols: [
+    { title: "By travel style", links: safariStyles },
+    { title: "By length", links: [["Short safaris · 1–4 days", "/tours/?category=safari&duration=short"], ["Classic · 5–7 days", "/tours/?category=safari&duration=mid"], ["Extended · 8+ days", "/tours/?category=safari&duration=long"], ["All safaris", "/tours/?category=safari"], ["Safari cost guide", "/safari-cost/"]] },
+  ]},
+  { label: "Kilimanjaro", href: "/kilimanjaro/", cols: [
+    { title: "Routes", links: [...kili, ["Compare all routes", "/kilimanjaro/#routes"]] },
+  ]},
+  { label: "Zanzibar", href: "/zanzibar/" },
+  { label: "Day trips", href: "/safaris/day-trips/" },
+  { label: "Destinations", href: "/destinations/", cols: [
+    { title: "Where we go", links: [...DESTINATIONS.map((d) => [d.name, `/destinations/${d.slug}/`]), ["All destinations", "/destinations/"]] },
+  ]},
+  { label: "Travel guide", href: "/travel-guide/", cols: [
+    { title: "Plan & prepare", links: [["Travel guide & FAQ", "/travel-guide/"], ["When to go", "/travel-guide/#when-to-go"], ["Safari cost guide", "/safari-cost/"], ["Blog", "/blog/"]] },
+  ]},
+  { label: "About", href: "/about/", cols: [
+    { title: "Asili Trails", links: [["About us", "/about/"], ["Guest reviews", "/reviews/"], ["Contact us", "/contact/"]] },
+  ]},
+];
+---
+<header class:list={["site-header", { "is-transparent": transparent }]} data-header>
+  <div class="topbar">
+    <div class="container">
+      <div class="row">
+        <a href={SITE.phoneHref}><span class="hide-sm">Call </span>{SITE.phone}</a>
+        <a href={`mailto:${SITE.email}`} class="hide-sm">{SITE.email}</a>
+      </div>
+      <div class="row">
+        <span class="hide-sm">Local team in Arusha · Reply within 24 hours</span>
+        <a href={waLink()} target="_blank" rel="noopener">WhatsApp us</a>
+      </div>
+    </div>
+  </div>
+  <div class="container nav-bar">
+    <a href="/" class="logo" aria-label="Asili Trails home"><Logo /></a>
+    <nav class="main-nav" aria-label="Main">
+      {MENU.map((m) => (
+        <div class="nav-item">
+          <a href={m.href} class="nav-link" aria-current={is(m.href.split("?")[0])} aria-haspopup={m.cols ? "true" : undefined}>
+            <span>{m.label}</span>{m.cols && <Icon name="chevronDown" size={13} />}
+          </a>
+          {m.cols && (
+            <div class="dropdown">
+              <div class="dropdown-panel">
+                {m.cols.map((c) => (
+                  <div class="dropdown-col">
+                    <div class="eyebrow">{c.title}</div>
+                    {c.links.map(([l, h, sub]) => <a href={h}>{l}{sub && <small>{sub}</small>}</a>)}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      ))}
+    </nav>
+    <div class="nav-actions">
+      <a href="/plan-your-trip/" class="btn btn-primary btn-sm nav-cta">Plan my trip</a>
+      <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav" data-burger><Icon name="menu" size={26} /></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobile-nav" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="mobile-nav-head">
+    <a href="/" class="logo"><Logo /></a>
+    <button type="button" class="burger" style="display:inline-flex" aria-label="Close menu" data-close><Icon name="close" size={26} /></button>
+  </div>
+  <nav aria-label="Mobile">
+    <a href="/">Home</a>
+    {MENU.map((m) => m.cols ? (
+      <details>
+        <summary>{m.label}<Icon name="chevronDown" size={18} /></summary>
+        <div>{m.cols.flatMap((c) => c.links).map(([l, h]) => <a href={h}>{l}</a>)}</div>
+      </details>
+    ) : <a href={m.href}>{m.label}</a>)}
+  </nav>
+  <a href="/plan-your-trip/" class="btn btn-primary btn-block">Plan my trip</a>
+  <a href={waLink()} class="btn btn-whatsapp btn-block" target="_blank" rel="noopener"><Icon name="whatsapp" size={18} />WhatsApp us</a>
+</div>
+
+<script>
+  const header = document.querySelector<HTMLElement>("[data-header]");
+  if (header?.classList.contains("is-transparent")) {
+    const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 40);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+  const nav = document.getElementById("mobile-nav");
+  const burger = document.querySelector<HTMLButtonElement>("[data-burger]");
+  const close = document.querySelector<HTMLButtonElement>("[data-close]");
+  const set = (open: boolean) => {
+    nav?.classList.toggle("open", open);
+    burger?.setAttribute("aria-expanded", String(open));
+    document.body.style.overflow = open ? "hidden" : "";
+    if (open) close?.focus(); else burger?.focus();
+  };
+  burger?.addEventListener("click", () => set(true));
+  close?.addEventListener("click", () => set(false));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && nav?.classList.contains("open")) set(false); });
+</script>

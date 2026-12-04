@@ -1,0 +1,13 @@
+---
+import { img, srcset } from "../data/photos";
+interface Props { href: string; photo: string; name: string; kicker?: string; sub?: string; shape?: "tall" | "wide" | "square" }
+const { href, photo, name, kicker, sub, shape = "tall" } = Astro.props;
+---
+<a href={href} class:list={["dest-tile", { wide: shape === "wide", square: shape === "square" }]}>
+  <img src={img(photo, 900)} srcset={srcset(photo, [480, 900, 1200])} sizes="(max-width: 640px) 100vw, 33vw" alt="" loading="lazy" />
+  <span class="label">
+    {kicker && <span class="kicker">{kicker}</span>}
+    <span class="name">{name}</span>
+    {sub && <span class="sub">{sub}</span>}
+  </span>
+</a>

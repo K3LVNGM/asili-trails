@@ -1,0 +1,18 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import Tile from "../../components/Tile.astro";
+import CtaStrip from "../../components/CtaStrip.astro";
+import { DESTINATIONS } from "../../data/catalog";
+---
+<Base title="Tanzania Destinations" description="The Serengeti, Ngorongoro Crater, Tarangire, Lake Manyara, Kilimanjaro, Zanzibar and Arusha — where to go and what you'll see." image="mountains" transparentHeader>
+  <PageHero title="Destinations" eyebrow="our wild places" photo="mountains" crumbs={[["Home", "/"], ["Destinations"]]} sub="From the plains of the Serengeti to the summit of Kilimanjaro and the beaches of Zanzibar — the places we know best." />
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-3 tight">
+        {DESTINATIONS.map((d) => <Tile href={`/destinations/${d.slug}/`} photo={d.photo} name={d.name.replace(/ National Park$/, "")} kicker={d.kicker} sub={d.summary} />)}
+      </div>
+    </div>
+  </section>
+  <CtaStrip />
+</Base>

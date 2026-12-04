@@ -1,0 +1,67 @@
+---
+import { TOURS } from "../data/tours";
+import { waLink } from "../data/site";
+interface Props { tour?: string; compact?: boolean; id?: string; title?: string }
+const { tour, compact = false, id = "enquiry-form", title } = Astro.props;
+const today = new Date().toISOString().slice(0, 10);
+---
+<form class="enquiry stack" id={id} data-enquiry novalidate style="gap:18px">
+  {title && <h3 class="h-card">{title}</h3>}
+  <input type="hidden" name="source" value={Astro.url.pathname} />
+  <div class="hp" aria-hidden="true"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off" /></label></div>
+  <div class:list={[{ "form-grid": !compact, stack: compact }]} style={compact ? "gap:14px" : undefined}>
+    <div class="field">
+      <label for={`${id}-name`}>Full name <span class="req">*</span></label>
+      <input class="input" id={`${id}-name`} name="name" autocomplete="name" required />
+    </div>
+    <div class="field">
+      <label for={`${id}-email`}>Email <span class="req">*</span></label>
+      <input class="input" id={`${id}-email`} name="email" type="email" autocomplete="email" required />
+    </div>
+    <div class="field">
+      <label for={`${id}-phone`}>Phone / WhatsApp</label>
+      <input class="input" id={`${id}-phone`} name="phone" type="tel" autocomplete="tel" />
+    </div>
+    {!compact && (
+      <div class="field">
+        <label for={`${id}-country`}>Country</label>
+        <input class="input" id={`${id}-country`} name="country" autocomplete="country-name" />
+      </div>
+    )}
+    <div class="field">
+      <label for={`${id}-date`}>Start date</label>
+      <input class="input" id={`${id}-date`} name="date" type="date" min={today} />
+    </div>
+    <div class="field">
+      <label for={`${id}-adults`}>Travellers</label>
+      <div class="row" style="gap:10px; flex-wrap:nowrap">
+        <select class="select" id={`${id}-adults`} name="adults" aria-label="Adults">
+          {Array.from({ length: 12 }, (_, i) => <option value={i + 1} selected={i === 1}>{i + 1} adult{i ? "s" : ""}</option>)}
+        </select>
+        <select class="select" name="children" aria-label="Children">
+          {Array.from({ length: 7 }, (_, i) => <option value={i}>{i} child{i === 1 ? "" : "ren"}</option>)}
+        </select>
+      </div>
+    </div>
+    <div class="field full">
+      <label for={`${id}-tour`}>Trip you're interested in</label>
+      <select class="select" id={`${id}-tour`} name="tour">
+        <option value="">Not sure yet — help me choose</option>
+        {TOURS.map((t) => <option value={t.title} selected={t.slug === tour}>{t.title}</option>)}
+      </select>
+    </div>
+    <div class="field full">
+      <label for={`${id}-tier`}>Accommodation level</label>
+      <select class="select" id={`${id}-tier`} name="tier">
+        <option value="">Not sure</option><option>Budget</option><option selected>Mid-range</option><option>Luxury</option>
+      </select>
+    </div>
+    <div class="field full">
+      <label for={`${id}-message`}>Anything else?</label>
+      <textarea class="textarea" id={`${id}-message`} name="message" rows={compact ? 3 : 5} placeholder="Interests, special occasions, flexibility on dates, dietary needs…"></textarea>
+    </div>
+  </div>
+  <button class="btn btn-primary btn-block btn-lg" type="submit">Send enquiry</button>
+  <p class="form-note">Free, no-obligation quote. We reply within 24 hours. Prefer to chat? <a href={waLink()} target="_blank" rel="noopener" style="color:var(--gold-600)">WhatsApp us</a>.</p>
+  <div class="form-status" role="status" aria-live="polite"></div>
+</form>

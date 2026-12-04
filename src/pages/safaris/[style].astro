@@ -1,0 +1,42 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import TourCard from "../../components/TourCard.astro";
+import Tile from "../../components/Tile.astro";
+import CtaStrip from "../../components/CtaStrip.astro";
+import { STYLES, type Style } from "../../data/catalog";
+import { TOURS } from "../../data/tours";
+
+export function getStaticPaths() {
+  return STYLES.map((s) => ({ params: { style: s.slug }, props: { s } }));
+}
+interface Props { s: Style }
+const { s } = Astro.props;
+const tours = TOURS.filter((t) => t.styles.includes(s.slug));
+const others = STYLES.filter((x) => x.slug !== s.slug).slice(0, 6);
+---
+<Base title={`${s.name} in Tanzania`} description={s.intro} image={s.photo} transparentHeader>
+  <PageHero title={s.name} eyebrow={s.kicker.toLowerCase()} photo={s.photo} sub={s.intro} crumbs={[["Home", "/"], ["Tours", "/tours/"], [s.name]]} />
+  <section class="section">
+    <div class="container narrow prose stack">
+      {s.body.map((p) => <p class="lead">{p}</p>)}
+    </div>
+  </section>
+  <section class="section bg-warm" style="padding-top:72px">
+    <div class="container">
+      <div class="section-head"><div class="script">{tours.length} trip{tours.length === 1 ? "" : "s"}</div><h2 class="h-section">{s.name}</h2></div>
+      {tours.length > 0 ? (
+        <div class="grid grid-3">{tours.map((t) => <TourCard tour={t} />)}</div>
+      ) : (
+        <p class="empty">We tailor these trips to order — <a href="/plan-your-trip/" style="color:var(--gold-600)">tell us what you have in mind</a>.</p>
+      )}
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><div class="script">more ways to explore</div><h2 class="h-section">Other travel styles</h2></div>
+      <div class="grid grid-3 tight">{others.map((o) => <Tile href={`/safaris/${o.slug}/`} photo={o.photo} name={o.name} kicker={o.kicker} shape="wide" />)}</div>
+    </div>
+  </section>
+  <CtaStrip />
+</Base>

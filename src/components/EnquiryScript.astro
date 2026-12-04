@@ -1,0 +1,39 @@
+---
+import { SITE } from "../data/site";
+---
+<script is:inline define:vars={{ email: SITE.email }}>
+  // Shared handler for every [data-enquiry] form on the page (attached once).
+  if (!window.__enquiryBound) {
+    window.__enquiryBound = true;
+    document.addEventListener("submit", async (e) => {
+      const form = e.target;
+      if (!(form instanceof HTMLFormElement) || !form.hasAttribute("data-enquiry")) return;
+      e.preventDefault();
+      const status = form.querySelector(".form-status");
+      const btn = form.querySelector('button[type="submit"]');
+      const show = (cls, html) => { status.className = "form-status " + cls; status.innerHTML = html; };
+      const name = form.elements.namedItem("name");
+      const mail = form.elements.namedItem("email");
+      if (!name.value.trim() || !mail.value.trim() || !mail.checkValidity()) {
+        show("err", "Please add your name and a valid email address.");
+        (!name.value.trim() ? name : mail).focus();
+        return;
+      }
+      const data = {};
+      for (const [k, v] of new FormData(form)) data[k] = data[k] ? data[k] + ", " + v : v; // join multi-selects
+      btn.disabled = true; const label = btn.textContent; btn.textContent = "Sending…";
+      try {
+        const res = await fetch("/api/enquiry", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+        const out = await res.json().catch(() => ({}));
+        if (!res.ok || !out.ok) throw new Error(out.error || "Request failed");
+        form.reset();
+        show("ok", "<strong>Thank you — your enquiry is on its way.</strong> A specialist will reply within 24 hours" + (out.ref ? " (reference " + out.ref + ")" : "") + ".");
+        form.dispatchEvent(new CustomEvent("enquiry:sent", { bubbles: true }));
+      } catch (err) {
+        show("err", "Sorry, we couldn't send that just now. Please email <a href=\"mailto:" + email + "\">" + email + "</a> or message us on WhatsApp.");
+      } finally {
+        btn.disabled = false; btn.textContent = label;
+      }
+    });
+  }
+</script>
