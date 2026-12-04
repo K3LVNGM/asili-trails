@@ -9,9 +9,9 @@ import { STYLES, DESTINATIONS } from "../../data/catalog";
 const cats = Object.entries(CATEGORY_LABEL) as [Category, string][];
 ---
 <Base title="All Tanzania Tours & Safaris" description={`Browse ${TOURS.length} private Tanzania safaris, Kilimanjaro climbs, Zanzibar holidays and day trips. Filter by style, destination and length.`} image="elephantPlains" transparentHeader>
-  <PageHero title="Tours & safaris" eyebrow="find your journey" photo="elephantPlains" crumbs={[["Home", "/"], ["Tours"]]} sub="Every trip is private and can be tailored. Use the filters to narrow things down, or ask us to design something from scratch." />
+  <PageHero title="Tours & safaris" eyebrow="find your journey" photo="elephantPlains" crumbs={[["Home", "/"], ["Tours"]]} actions={[{ label: "See all tours", href: "#results" }, { label: "Tailor-make a trip", href: "/plan-your-trip/", kind: "ghost" }]} sub="Every trip is private and can be tailored. Use the filters to narrow things down, or ask us to design something from scratch." />
 
-  <section class="section bg-warm">
+  <section class="section bg-warm" id="results">
     <div class="container">
       <div class="chips" role="group" aria-label="Trip type">
         <button type="button" class="chip" data-cat="">All</button>

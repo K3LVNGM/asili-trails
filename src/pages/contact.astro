@@ -6,7 +6,7 @@ import Icon from "../components/Icon.astro";
 import { SITE, waLink } from "../data/site";
 ---
 <Base title="Contact us" description="Talk to our team in Arusha by WhatsApp, phone or email, or send an enquiry for a free tailor-made quote." image="acacia2" transparentHeader>
-  <PageHero title="Contact us" eyebrow="we'd love to hear from you" photo="acacia2" crumbs={[["Home", "/"], ["Contact"]]} sub="Questions, ideas or ready to book — our team in Arusha replies within 24 hours, usually much sooner." />
+  <PageHero title="Contact us" eyebrow="we'd love to hear from you" photo="acacia2" crumbs={[["Home", "/"], ["Contact"]]} actions={[{ label: "Send a message", href: "#contact-form" }, { label: "WhatsApp us", href: waLink(), kind: "ghost", icon: "whatsapp", external: true }]} sub="Questions, ideas or ready to book — our team in Arusha replies within 24 hours, usually much sooner." />
   <section class="section bg-warm">
     <div class="container split">
       <div class="card" style="padding:40px">

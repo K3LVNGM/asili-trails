@@ -40,13 +40,13 @@ const jsonLd = {
 const anchors = [["overview", "Overview"], ["itinerary", "Itinerary"], ["prices", "Prices"], ["included", "Included"], ["reviews", "Reviews"], ["enquire", "Enquire"]];
 ---
 <Base title={`${t.title} — from ${money(fromPrice(t))} pp`} description={t.summary} image={t.photo} transparentHeader jsonLd={jsonLd}>
-  <PageHero title={t.title} photo={t.photo} minHeight={600} crumbs={[["Home", "/"], crumbParent, [t.title]]}>
-    <div class="row" style="gap:10px; order:-1">
+  <PageHero title={t.title} photo={t.photo} crumbs={[["Home", "/"], crumbParent, [t.title]]} badges={false} actions={[{ label: "Check availability", href: "#enquire" }, { label: "WhatsApp us", href: waLink(`Hi, I'm interested in the ${t.title}.`), kind: "ghost", icon: "whatsapp", external: true }]}>
+    <div class="row hero-tags" style="gap:10px" slot="top">
       <span class="badge badge-gold">{durationLabel(t)}</span>
       <span class="badge badge-glass">{CATEGORY_LABEL[t.category]}</span>
       {t.badge && <span class="badge badge-glass">{t.badge}</span>}
     </div>
-    <p>{t.summary}</p>
+    <p class="lead">{t.summary}</p>
     <div class="hero-facts">
       <span><Icon name="pin" size={18} />{t.route.join(" → ")}</span>
       <span><Icon name="coins" size={18} />From {money(fromPrice(t))} pp</span>

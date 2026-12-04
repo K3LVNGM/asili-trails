@@ -10,11 +10,11 @@ const budgets = [["Budget", "Under US$300 pp / day"], ["Mid-range", "US$300 – 
 const today = new Date().toISOString().slice(0, 10);
 ---
 <Base title="Plan your trip — free tailor-made quote" description="Tell us about your dream Tanzania trip and get a free, tailor-made itinerary and quote within 24 hours." image="savannaSunset" transparentHeader>
-  <PageHero title="Plan your trip" eyebrow="tailor-made, just for you" photo="savannaSunset" crumbs={[["Home", "/"], ["Plan your trip"]]} sub="Three quick steps. A specialist will reply within 24 hours with a tailored itinerary and a clear price — free and with no obligation." />
+  <PageHero title="Plan your trip" eyebrow="tailor-made, just for you" photo="savannaSunset" crumbs={[["Home", "/"], ["Plan your trip"]]} actions={[{ label: "Start planning", href: "#planner" }, { label: "WhatsApp us", href: waLink(), kind: "ghost", icon: "whatsapp", external: true }]} sub="Three quick steps. A specialist will reply within 24 hours with a tailored itinerary and a clear price — free and with no obligation." />
 
   <section class="section bg-warm">
     <div class="container split">
-      <form class="card stack planner" data-enquiry data-planner novalidate style="gap:28px; padding:40px">
+      <form id="planner" class="card stack planner" data-enquiry data-planner novalidate style="gap:28px; padding:40px">
         <input type="hidden" name="source" value="/plan-your-trip/" />
         <input type="hidden" name="type" value="Trip planner" />
         <div class="hp" aria-hidden="true"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off" /></label></div>
