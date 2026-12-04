@@ -23,10 +23,10 @@ const CHART = [["Jan", 22], ["Feb", 28], ["Mar", 31], ["Apr", 35], ["May", 44], 
 function Logo() {
   return (
     <svg viewBox="0 0 380 64" width={176} aria-label="Asili Trails" style={{ display: "block" }}>
-      <g fill="none" stroke="var(--gold-400)" strokeWidth="2.4" strokeLinecap="round">
+      <g fill="none" stroke="#D9B566" strokeWidth="2.4" strokeLinecap="round">
         <circle cx="32" cy="30" r="11" /><line x1="32" y1="6" x2="32" y2="11" /><line x1="15" y1="13" x2="18.5" y2="16.5" /><line x1="49" y1="13" x2="45.5" y2="16.5" /><line x1="8" y1="30" x2="13" y2="30" /><line x1="51" y1="30" x2="56" y2="30" />
       </g>
-      <line x1="6" y1="48" x2="58" y2="48" stroke="var(--gold-400)" strokeWidth="2.4" strokeLinecap="round" />
+      <line x1="6" y1="48" x2="58" y2="48" stroke="#D9B566" strokeWidth="2.4" strokeLinecap="round" />
       <text x="74" y="40" fontFamily="Lato, sans-serif" fontWeight="900" fontSize="26" letterSpacing="4" fill="#fff">ASILI TRAILS</text>
     </svg>
   );
