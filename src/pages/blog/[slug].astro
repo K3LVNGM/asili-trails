@@ -1,0 +1,40 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import CtaStrip from "../../components/CtaStrip.astro";
+import { img } from "../../data/photos";
+import { POSTS, fmtDate, type Post } from "../../data/posts";
+export function getStaticPaths() {
+  return POSTS.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+interface Props { p: Post }
+const { p } = Astro.props;
+const more = POSTS.filter((x) => x.slug !== p.slug).slice(0, 3);
+const jsonLd = { "@context": "https://schema.org", "@type": "BlogPosting", headline: p.title, datePublished: p.date, image: img(p.photo, 1200), description: p.excerpt, author: { "@type": "Organization", name: "Asili Trails" } };
+---
+<Base title={p.title} description={p.excerpt} image={p.photo} transparentHeader jsonLd={jsonLd}>
+  <PageHero title={p.title} photo={p.photo} crumbs={[["Home", "/"], ["Blog", "/blog/"], [p.cat]]}>
+    <div class="post-meta" style="color:var(--sage-300)"><span>{fmtDate(p.date)}</span><span>{p.read} read</span></div>
+  </PageHero>
+  <article class="section">
+    <div class="container narrow">
+      <p class="lead" style="margin-bottom:28px; color:var(--text-strong)">{p.excerpt}</p>
+      <div class="prose" set:html={p.body} />
+    </div>
+  </article>
+  <section class="section bg-warm">
+    <div class="container">
+      <div class="section-head"><div class="script">keep reading</div><h2 class="h-section">More from the journal</h2></div>
+      <div class="grid grid-3">
+        {more.map((m) => (
+          <a href={`/blog/${m.slug}/`} class="post-card">
+            <div class="media"><img src={img(m.photo, 800)} alt="" loading="lazy" /></div>
+            <div class="post-meta"><span class="cat">{m.cat}</span><span>{fmtDate(m.date)}</span></div>
+            <h3>{m.title}</h3>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <CtaStrip />
+</Base>

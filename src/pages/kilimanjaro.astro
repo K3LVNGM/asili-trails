@@ -1,0 +1,86 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import SectionHead from "../components/SectionHead.astro";
+import TourCard from "../components/TourCard.astro";
+import CtaStrip from "../components/CtaStrip.astro";
+import Icon from "../components/Icon.astro";
+import { img } from "../data/photos";
+import { money } from "../data/site";
+import { TOURS, fromPrice } from "../data/tours";
+import { FAQS } from "../data/catalog";
+
+const climbs = TOURS.filter((t) => t.category === "kilimanjaro");
+const compare: Record<string, { scenery: string; traffic: string; success: string; sleep: string }> = {
+  "8-day-kilimanjaro-lemosho-route": { scenery: "Excellent", traffic: "Low → medium", success: "Highest", sleep: "Tents" },
+  "7-day-kilimanjaro-machame-route": { scenery: "Excellent", traffic: "High", success: "High", sleep: "Tents" },
+  "7-day-kilimanjaro-rongai-route": { scenery: "Good", traffic: "Low", success: "High", sleep: "Tents" },
+  "6-day-kilimanjaro-marangu-route": { scenery: "Good", traffic: "Medium", success: "Medium", sleep: "Huts" },
+  "4-day-mount-meru-climb": { scenery: "Excellent", traffic: "Low", success: "High", sleep: "Huts" },
+};
+const safety = [
+  ["shield", "Licensed guides", "All lead guides are licensed by Kilimanjaro National Park and trained in wilderness first aid."],
+  ["users", "Fair crew welfare", "Porters are paid fairly, given proper gear and carry no more than the legal 20 kg."],
+  ["compass", "Health checks", "Pulse and oxygen checks twice a day, with emergency oxygen carried on every climb."],
+  ["leaf", "Leave no trace", "Everything we carry up comes back down."],
+] as const;
+const faqs = FAQS.filter((f) => f.group === "Kilimanjaro");
+---
+<Base title="Climb Kilimanjaro — routes, prices & expert guides" description="Climb Kilimanjaro with a local Arusha team. Compare the Lemosho, Machame, Rongai and Marangu routes, prices and summit success rates." image="kili" transparentHeader>
+  <PageHero title="Climb Kilimanjaro" eyebrow="roof of africa" photo="kili" minHeight={560} crumbs={[["Home", "/"], ["Kilimanjaro"]]} sub="Africa's highest mountain (5,895 m) — no technical climbing, just the right route, enough time and a great crew." />
+
+  <section class="section">
+    <div class="container split even" style="gap:64px">
+      <div class="stack" style="gap:18px">
+        <h2 class="h-section">Reaching the top, safely</h2>
+        <p class="lead">Anyone in good health can climb Kilimanjaro. What decides whether you reach the summit is mostly altitude: choosing a route with a good acclimatisation profile and giving yourself enough days.</p>
+        <p>We recommend seven or eight days for most climbers. Every climb includes a night in a hotel before and after, airport transfers and all park fees.</p>
+      </div>
+      <div class="grid grid-2" style="gap:24px">
+        {safety.map(([i, t, d]) => <div class="feature"><span class="icon-well"><Icon name={i} size={26} /></span><h3>{t}</h3><p>{d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-warm" id="routes">
+    <div class="container">
+      <SectionHead eyebrow="choose your route" title="Compare the routes" />
+      <div class="table-wrap">
+        <table class="price-table">
+          <thead><tr><th>Route</th><th>Days</th><th>Scenery</th><th>Crowds</th><th>Success rate</th><th>Sleep in</th><th>From</th></tr></thead>
+          <tbody>
+            {climbs.map((t) => {
+              const c = compare[t.slug];
+              return (
+                <tr>
+                  <th scope="row"><a href={`/tours/${t.slug}/`} style="color:var(--gold-600)">{t.title.replace(/^\d+-Day (Kilimanjaro: )?/, "")}</a></th>
+                  <td>{t.days}</td><td>{c?.scenery}</td><td>{c?.traffic}</td><td>{c?.success}</td><td>{c?.sleep}</td>
+                  <td><strong>{money(fromPrice(t))}</strong></td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <div class="grid grid-3 mt-lg">{climbs.map((t) => <TourCard tour={t} />)}</div>
+    </div>
+  </section>
+
+  <section class="banner">
+    <img src={img("mountains", 2000)} alt="" loading="lazy" />
+    <div class="banner-inner">
+      <div class="script">climb, then safari</div>
+      <h2 class="h-section">Add a safari after your climb</h2>
+      <p>Your legs will thank you. Most climbers add a 3–5 day safari or a few days on Zanzibar — we'll plan the whole trip.</p>
+      <a href="/tours/?category=safari&duration=short" class="btn btn-primary btn-lg">Short safaris</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <SectionHead eyebrow="good to know" title="Kilimanjaro FAQ" />
+      <div class="faq">{faqs.map((f) => <details><summary>{f.q}</summary><div class="answer"><p>{f.a}</p></div></details>)}</div>
+    </div>
+  </section>
+  <CtaStrip title="Ready to climb?" text="Tell us when you'd like to go and we'll recommend the right route and send a full quote within 24 hours." />
+</Base>

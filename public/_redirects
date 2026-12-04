@@ -1,0 +1,15 @@
+# Old prototype URLs -> new pages
+/project/*                 /:splat                       301
+/index.html                /                             301
+/tours.html                /tours/                       301
+/tour-details.html         /tours/6-day-great-migration-safari/  301
+/kilimanjaro.html          /kilimanjaro/                 301
+/destinations.html         /destinations/                301
+/pricing.html              /safari-cost/                 301
+/booking.html              /plan-your-trip/              301
+/about.html                /about/                       301
+/blog.html                 /blog/                        301
+/reviews.html              /reviews/                     301
+/contact.html              /contact/                     301
+/admin.html                /                             301
+/safaris                   /tours/?category=safari       302

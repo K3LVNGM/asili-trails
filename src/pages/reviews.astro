@@ -1,0 +1,21 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import ReviewCard from "../components/ReviewCard.astro";
+import CtaStrip from "../components/CtaStrip.astro";
+import { REVIEWS } from "../data/catalog";
+import { SITE } from "../data/site";
+const platforms = [["Tripadvisor", SITE.social.tripadvisor], ["Google", SITE.social.google]].filter(([, u]) => u);
+---
+<Base title="Guest reviews" description="What travellers say about their safaris, Kilimanjaro climbs and Zanzibar holidays with Asili Trails." image="savannaSunset" transparentHeader>
+  <PageHero title="Guest reviews" eyebrow="in their words" photo="savannaSunset" crumbs={[["Home", "/"], ["Reviews"]]} sub="The best way to judge a safari company is to hear from the people who've travelled with it." />
+  <section class="section bg-warm">
+    <div class="container">
+      <div class="grid grid-3">{REVIEWS.map((r) => <ReviewCard r={r} />)}</div>
+      {platforms.length > 0 && (
+        <div class="row center mt-lg">{platforms.map(([n, u]) => <a href={u} class="btn btn-ghost" target="_blank" rel="noopener">Read us on {n}</a>)}</div>
+      )}
+    </div>
+  </section>
+  <CtaStrip title="Ready to write your own story?" />
+</Base>

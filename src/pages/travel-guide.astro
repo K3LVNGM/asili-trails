@@ -1,0 +1,52 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import SectionHead from "../components/SectionHead.astro";
+import CtaStrip from "../components/CtaStrip.astro";
+import { FAQS } from "../data/catalog";
+
+const months = [
+  ["Jan", "Calving season in the south; warm, short rains end", "great"],
+  ["Feb", "Peak calving and predator action around Ndutu", "great"],
+  ["Mar", "Calving ends; rains begin late in the month", "good"],
+  ["Apr", "Long rains: green, quiet, lowest prices", "fair"],
+  ["May", "Rains easing; herds move north-west", "fair"],
+  ["Jun", "Dry season starts; Grumeti River crossings", "great"],
+  ["Jul", "Dry, cool; Mara River crossings begin", "great"],
+  ["Aug", "Peak season; crossings in the north", "great"],
+  ["Sep", "Excellent game viewing everywhere", "great"],
+  ["Oct", "Dry and hot; herds start heading south", "great"],
+  ["Nov", "Short rains; herds move south", "good"],
+  ["Dec", "Green and lush; festive season", "good"],
+];
+const groups = [...new Set(FAQS.map((f) => f.group))];
+const tone: Record<string, string> = { great: "var(--success)", good: "var(--gold-500)", fair: "var(--sage-500)" };
+const jsonLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQS.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) };
+---
+<Base title="Tanzania travel guide & FAQ" description="When to go, visas, vaccinations, what to pack and how booking works — answers to the questions we're asked most." image="acacia" transparentHeader jsonLd={jsonLd}>
+  <PageHero title="Travel guide & FAQ" eyebrow="good to know" photo="acacia" crumbs={[["Home", "/"], ["Travel guide"]]} sub="Practical answers to the questions we're asked most." />
+  <section class="section" id="when-to-go">
+    <div class="container">
+      <SectionHead eyebrow="month by month" title="When to go" intro="Tanzania is a year-round destination. Here's what each month is like on the northern safari circuit." />
+      <div class="grid grid-4" style="gap:12px">
+        {months.map(([m, t, q]) => (
+          <div class="card" style={`padding:20px; border-top:4px solid ${tone[q]}`}>
+            <div class="row" style="justify-content:space-between"><strong style="color:var(--text-strong); font-size:var(--fs-md)">{m}</strong><span class="eyebrow" style={`color:${tone[q]}`}>{q}</span></div>
+            <p class="muted" style="font: var(--body-sm); margin-top:8px">{t}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="section bg-warm">
+    <div class="container narrow">
+      {groups.map((g) => (
+        <div style="margin-bottom:48px">
+          <h2 class="h-sub" style="margin-bottom:10px">{g}</h2>
+          <div class="faq">{FAQS.filter((f) => f.group === g).map((f) => <details><summary>{f.q}</summary><div class="answer"><p>{f.a}</p></div></details>)}</div>
+        </div>
+      ))}
+    </div>
+  </section>
+  <CtaStrip title="Still have questions?" text="Ask us anything — we're happy to help, whether or not you've decided to book." />
+</Base>

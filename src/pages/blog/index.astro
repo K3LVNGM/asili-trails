@@ -1,0 +1,26 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import CtaStrip from "../../components/CtaStrip.astro";
+import { img } from "../../data/photos";
+import { POSTS, fmtDate } from "../../data/posts";
+const posts = [...POSTS].sort((a, b) => b.date.localeCompare(a.date));
+---
+<Base title="Journal — Tanzania travel advice" description="Safari planning advice, Kilimanjaro route guides and Zanzibar tips from our team in Arusha." image="leopard" transparentHeader>
+  <PageHero title="The journal" eyebrow="always astonishing" photo="leopard" crumbs={[["Home", "/"], ["Blog"]]} sub="Advice, guides and stories from our guides and trip planners." />
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-3" style="row-gap:56px">
+        {posts.map((p) => (
+          <a href={`/blog/${p.slug}/`} class="post-card">
+            <div class="media"><img src={img(p.photo, 800)} alt="" loading="lazy" /></div>
+            <div class="post-meta"><span class="cat">{p.cat}</span><span>{fmtDate(p.date)}</span><span>{p.read}</span></div>
+            <h2 style="font: var(--fw-bold) var(--fs-lg)/1.3 var(--font-sans)">{p.title}</h2>
+            <p class="muted">{p.excerpt}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <CtaStrip />
+</Base>

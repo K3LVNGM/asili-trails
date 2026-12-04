@@ -1,0 +1,110 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import Icon from "../components/Icon.astro";
+import { SITE, waLink } from "../data/site";
+
+const interests = ["Wildlife safari", "Great Migration", "Kilimanjaro climb", "Mount Meru", "Zanzibar beach", "Honeymoon", "Family trip", "Cultural visits", "Photography", "Walking safari", "Hot-air balloon", "Day trips"];
+const parks = ["Serengeti", "Ngorongoro Crater", "Tarangire", "Lake Manyara", "Arusha National Park", "Zanzibar", "Not sure — advise me"];
+const budgets = [["Budget", "Under US$300 pp / day"], ["Mid-range", "US$300 – 550 pp / day"], ["Luxury", "US$550 – 900 pp / day"], ["Ultra-luxury", "Over US$900 pp / day"]];
+const today = new Date().toISOString().slice(0, 10);
+---
+<Base title="Plan your trip — free tailor-made quote" description="Tell us about your dream Tanzania trip and get a free, tailor-made itinerary and quote within 24 hours." image="savannaSunset" transparentHeader>
+  <PageHero title="Plan your trip" eyebrow="tailor-made, just for you" photo="savannaSunset" crumbs={[["Home", "/"], ["Plan your trip"]]} sub="Three quick steps. A specialist will reply within 24 hours with a tailored itinerary and a clear price — free and with no obligation." />
+
+  <section class="section bg-warm">
+    <div class="container split">
+      <form class="card stack planner" data-enquiry data-planner novalidate style="gap:28px; padding:40px">
+        <input type="hidden" name="source" value="/plan-your-trip/" />
+        <input type="hidden" name="type" value="Trip planner" />
+        <div class="hp" aria-hidden="true"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off" /></label></div>
+        <ol class="steps-bar" aria-hidden="true"><li class="on">Your trip</li><li>Dates & budget</li><li>Your details</li></ol>
+
+        <fieldset class="step" data-step="1">
+          <legend class="h-sub">What would you like to do?</legend>
+          <p class="muted">Choose as many as you like.</p>
+          <div class="choice-grid">{interests.map((i) => <label class="choice"><input type="checkbox" name="interests" value={i} /><span><Icon name="check" size={14} />{i}</span></label>)}</div>
+          <div class="label" style="margin-top:12px">Places you'd like to visit</div>
+          <div class="choice-grid">{parks.map((i) => <label class="choice"><input type="checkbox" name="places" value={i} /><span>{i}</span></label>)}</div>
+        </fieldset>
+
+        <fieldset class="step" data-step="2">
+          <legend class="h-sub">When, who and budget</legend>
+          <div class="form-grid">
+            <div class="field"><label for="p-date">Approximate start date</label><input class="input" type="date" id="p-date" name="date" min={today} /></div>
+            <div class="field"><label for="p-days">Trip length</label>
+              <select class="select" id="p-days" name="length"><option value="">Not sure</option><option>1 – 3 days</option><option>4 – 6 days</option><option selected>7 – 10 days</option><option>11 – 14 days</option><option>15+ days</option></select></div>
+            <div class="field"><label for="p-adults">Adults</label><select class="select" id="p-adults" name="adults">{Array.from({ length: 12 }, (_, i) => <option selected={i === 1}>{i + 1}</option>)}</select></div>
+            <div class="field"><label for="p-kids">Children (under 16)</label><select class="select" id="p-kids" name="children">{Array.from({ length: 7 }, (_, i) => <option>{i}</option>)}</select></div>
+          </div>
+          <div class="label" style="margin-top:12px">Accommodation budget (per person, per day)</div>
+          <div class="choice-grid">{budgets.map(([b, d], i) => <label class="choice"><input type="radio" name="tier" value={b} checked={i === 1} /><span style="flex-direction:column; align-items:flex-start; gap:4px">{b}<small class="muted" style="font-weight:400">{d}</small></span></label>)}</div>
+          <div class="field" style="margin-top:12px"><label for="p-occ">Special occasion?</label><input class="input" id="p-occ" name="occasion" placeholder="Honeymoon, birthday, anniversary…" /></div>
+        </fieldset>
+
+        <fieldset class="step" data-step="3">
+          <legend class="h-sub">Where should we send your plan?</legend>
+          <div class="form-grid">
+            <div class="field"><label for="p-name">Full name <span class="req">*</span></label><input class="input" id="p-name" name="name" autocomplete="name" required /></div>
+            <div class="field"><label for="p-email">Email <span class="req">*</span></label><input class="input" type="email" id="p-email" name="email" autocomplete="email" required /></div>
+            <div class="field"><label for="p-phone">Phone / WhatsApp</label><input class="input" type="tel" id="p-phone" name="phone" autocomplete="tel" /></div>
+            <div class="field"><label for="p-country">Country</label><input class="input" id="p-country" name="country" autocomplete="country-name" /></div>
+            <div class="field full"><label for="p-msg">Tell us more</label><textarea class="textarea" id="p-msg" name="message" placeholder="Anything that would help: must-sees, flights already booked, dietary needs, mobility…"></textarea></div>
+          </div>
+        </fieldset>
+
+        <div class="row" style="justify-content:space-between">
+          <button type="button" class="btn btn-ghost" data-prev hidden>Back</button>
+          <button type="button" class="btn btn-primary" data-next>Next</button>
+          <button type="submit" class="btn btn-primary btn-lg" data-submit>Send my trip request</button>
+        </div>
+        <div class="form-status" role="status" aria-live="polite"></div>
+      </form>
+
+      <aside class="stack aside-card" style="gap:22px">
+        <div class="card stack" style="gap:16px">
+          <div class="eyebrow">What happens next</div>
+          {[["1", "A specialist reads your request (we're real people in Arusha)."], ["2", "Within 24 hours you get a tailored itinerary and price."], ["3", "We refine it together until it's perfect. No payment until you're ready."]].map(([n, t]) => (
+            <div class="row" style="flex-wrap:nowrap; align-items:flex-start; gap:14px"><span class="step-num" style="width:34px;height:34px;font-size:15px;flex:none">{n}</span><p style="font: var(--body-sm)">{t}</p></div>
+          ))}
+        </div>
+        <div class="card stack" style="gap:12px">
+          <div class="eyebrow">Prefer to talk?</div>
+          <a href={waLink()} class="btn btn-whatsapp btn-block" target="_blank" rel="noopener"><Icon name="whatsapp" size={18} />WhatsApp us</a>
+          <a href={SITE.phoneHref} class="btn btn-ghost btn-block"><Icon name="phone" size={16} />{SITE.phone}</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Base>
+<style>
+  .planner fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 14px; }
+  .planner legend { margin-bottom: 4px; }
+  .steps-bar { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; counter-reset: s; }
+  .steps-bar li { counter-increment: s; padding-top: 12px; border-top: 3px solid var(--border-light); font: var(--fw-bold) var(--fs-2xs)/1.3 var(--font-sans); letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); }
+  .steps-bar li::before { content: counter(s) ". "; }
+  .steps-bar li.on { border-color: var(--gold-500); color: var(--text-strong); }
+  .planner:not(.js) .steps-bar, .planner:not(.js) [data-next], .planner:not(.js) [data-prev] { display: none; }
+</style>
+<script>
+  const form = document.querySelector<HTMLFormElement>("[data-planner]")!;
+  const steps = Array.from(form.querySelectorAll<HTMLFieldSetElement>(".step"));
+  const bar = Array.from(form.querySelectorAll(".steps-bar li"));
+  const prev = form.querySelector<HTMLButtonElement>("[data-prev]")!;
+  const next = form.querySelector<HTMLButtonElement>("[data-next]")!;
+  const submit = form.querySelector<HTMLButtonElement>("[data-submit]")!;
+  let i = 0;
+  form.classList.add("js");
+  const show = (n: number) => {
+    i = n;
+    steps.forEach((s, k) => (s.hidden = k !== n));
+    bar.forEach((b, k) => b.classList.toggle("on", k <= n));
+    prev.hidden = n === 0;
+    next.hidden = n === steps.length - 1;
+    submit.hidden = n !== steps.length - 1;
+  };
+  next.addEventListener("click", () => { show(i + 1); form.scrollIntoView({ behavior: "smooth", block: "start" }); });
+  prev.addEventListener("click", () => show(i - 1));
+  form.addEventListener("enquiry:sent", () => show(0));
+  show(0);
+</script>

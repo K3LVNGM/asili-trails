@@ -1,0 +1,194 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import TourCard from "../../components/TourCard.astro";
+import ReviewCard from "../../components/ReviewCard.astro";
+import EnquiryForm from "../../components/EnquiryForm.astro";
+import Icon from "../../components/Icon.astro";
+import { img } from "../../data/photos";
+import { money, waLink } from "../../data/site";
+import { TOURS, type Tour, fromPrice, groupPrice, durationLabel, CATEGORY_LABEL } from "../../data/tours";
+import { DESTINATIONS, REVIEWS, STYLES } from "../../data/catalog";
+
+export function getStaticPaths() {
+  return TOURS.map((t) => ({ params: { slug: t.slug }, props: { tour: t } }));
+}
+interface Props { tour: Tour }
+const { tour: t } = Astro.props;
+
+const sizes = t.category === "day-trip" ? [1, 2, 4, 6] : [2, 4, 6];
+const dests = t.destinations.map((d) => DESTINATIONS.find((x) => x.slug === d)!).filter(Boolean);
+const style = STYLES.find((s) => t.styles.includes(s.slug));
+const similar = TOURS.filter((x) => x.slug !== t.slug && (x.category === t.category || x.styles.some((s) => t.styles.includes(s))))
+  .sort((a, b) => Number(b.category === t.category) - Number(a.category === t.category))
+  .slice(0, 3);
+const reviews = [...new Set(REVIEWS.filter((r) => r.trip.toLowerCase().includes(t.title.toLowerCase().replace(/^\d+-day /, "").split(":")[0].slice(0, 12))).concat(REVIEWS))].slice(0, 2);
+const kind = t.category === "kilimanjaro" ? "climb" : t.category === "day-trip" ? "day trip" : t.category === "zanzibar" ? "holiday" : "safari";
+const crumbParent: [string, string] = t.category === "kilimanjaro" ? ["Kilimanjaro", "/kilimanjaro/"] : t.category === "zanzibar" ? ["Zanzibar", "/zanzibar/"] : t.category === "day-trip" ? ["Day trips", "/safaris/day-trips/"] : ["Safaris", "/tours/?category=safari"];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "TouristTrip",
+  name: t.title,
+  description: t.summary,
+  image: img(t.photo, 1200),
+  touristType: style?.name,
+  itinerary: { "@type": "ItemList", itemListElement: t.itinerary.map((d, i) => ({ "@type": "ListItem", position: i + 1, name: d.title, description: d.text })) },
+  offers: { "@type": "Offer", price: fromPrice(t), priceCurrency: "USD", availability: "https://schema.org/InStock", url: new URL(Astro.url.pathname, Astro.site).toString() },
+  provider: { "@type": "TravelAgency", name: "Asili Trails" },
+};
+const anchors = [["overview", "Overview"], ["itinerary", "Itinerary"], ["prices", "Prices"], ["included", "Included"], ["reviews", "Reviews"], ["enquire", "Enquire"]];
+---
+<Base title={`${t.title} — from ${money(fromPrice(t))} pp`} description={t.summary} image={t.photo} transparentHeader jsonLd={jsonLd}>
+  <PageHero title={t.title} photo={t.photo} minHeight={600} crumbs={[["Home", "/"], crumbParent, [t.title]]}>
+    <div class="row" style="gap:10px; order:-1">
+      <span class="badge badge-gold">{durationLabel(t)}</span>
+      <span class="badge badge-glass">{CATEGORY_LABEL[t.category]}</span>
+      {t.badge && <span class="badge badge-glass">{t.badge}</span>}
+    </div>
+    <p>{t.summary}</p>
+    <div class="hero-facts">
+      <span><Icon name="pin" size={18} />{t.route.join(" → ")}</span>
+      <span><Icon name="coins" size={18} />From {money(fromPrice(t))} pp</span>
+    </div>
+  </PageHero>
+
+  <nav class="anchor-nav" aria-label="On this page">
+    <div class="container">
+      {anchors.map(([id, l]) => <a href={`#${id}`}>{l}</a>)}
+    </div>
+  </nav>
+
+  <section class="section" style="padding-top:48px">
+    <div class="container split">
+      <div>
+        <div id="overview" class="facts">
+          <div class="fact"><Icon name="clock" size={22} /><div><small>Duration</small><strong>{durationLabel(t)}</strong></div></div>
+          <div class="fact"><Icon name="cal" size={22} /><div><small>Best time</small><strong>{t.best}</strong></div></div>
+          <div class="fact"><Icon name="users" size={22} /><div><small>Group</small><strong>{t.group}</strong></div></div>
+          <div class="fact"><Icon name={t.category === "kilimanjaro" ? "mountain" : "compass"} size={22} /><div><small>{t.category === "kilimanjaro" ? "Difficulty" : "Activity level"}</small><strong>{t.level}</strong></div></div>
+        </div>
+
+        <div class="detail-block">
+          <h2 class="h-sub">About this {kind}</h2>
+          <div class="prose stack" style="margin-top:20px">{t.overview.map((p) => <p>{p}</p>)}</div>
+          <h3 class="h-card" style="margin:32px 0 16px">Highlights</h3>
+          <ul class="checklist yes">{t.highlights.map((h) => <li><Icon name="check" size={18} />{h}</li>)}</ul>
+          <h3 class="h-card" style="margin:32px 0 16px">Route</h3>
+          <ol class="route">{t.route.map((r) => <li>{r}</li>)}</ol>
+        </div>
+
+        <div class="detail-block">
+          <div class="gallery">
+            {[t.photo, ...t.gallery].slice(0, 5).map((p, i) => (
+              <div class="media"><img src={img(p, i === 0 ? 1000 : 600)} alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover" /></div>
+            ))}
+          </div>
+        </div>
+
+        <div class="detail-block" id="itinerary">
+          <div class="row" style="justify-content:space-between; margin-bottom:20px">
+            <h2 class="h-sub">Day by day</h2>
+            {t.itinerary.length > 1 && <button type="button" class="link" data-toggle-days style="background:none;border:0;cursor:pointer">Expand all</button>}
+          </div>
+          <div class="days">
+            {t.itinerary.map((d, i) => (
+              <details class="day" open={i === 0}>
+                <summary>
+                  <span class="dnum">Day {i + 1}</span>
+                  <h3>{d.title}</h3>
+                  <span class="chev"><Icon name="chevronDown" size={20} /></span>
+                </summary>
+                <div class="dbody">
+                  <p>{d.text}</p>
+                  <div class="dmeta">
+                    {d.stay && <span><Icon name="lodge" size={16} />{d.stay}</span>}
+                    {d.meals && <span><Icon name="utensils" size={16} />Meals: {d.meals}</span>}
+                    {d.drive && <span><Icon name="clock" size={16} />{d.drive}</span>}
+                  </div>
+                </div>
+              </details>
+            ))}
+          </div>
+          <p class="form-note" style="margin-top:14px">B = breakfast · L = lunch · D = dinner. Accommodation shown is a guide; we confirm named camps and lodges for your dates in your quote.</p>
+        </div>
+
+        <div class="detail-block" id="prices">
+          <h2 class="h-sub">Prices</h2>
+          <p class="muted" style="margin:12px 0 22px">US$ per person. Smaller groups pay more per person because the vehicle and guide are shared between fewer people. Prices vary by season — your quote confirms the exact cost.</p>
+          <div class="table-wrap">
+            <table class="price-table">
+              <thead><tr><th scope="col">Group size</th>{t.tiers.map((x) => <th scope="col">{x.label}</th>)}</tr></thead>
+              <tbody>
+                {sizes.map((n) => (
+                  <tr><th scope="row">{n} {n === 1 ? "traveller" : "travellers"}</th>{t.tiers.map((x) => <td><strong>{money(groupPrice(x.pp, n, t.category))}</strong></td>)}</tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {t.tiers.length > 1 && (
+            <div class:list={["grid", t.tiers.length === 2 ? "grid-2" : "grid-3"]} style="margin-top:18px; gap:14px">
+              {t.tiers.map((x) => <div class="card" style="padding:18px"><div class="eyebrow">{x.label}</div><p class="muted" style="font: var(--body-sm); margin-top:6px">{x.note}</p></div>)}
+            </div>
+          )}
+        </div>
+
+        <div class="detail-block" id="included">
+          <div class="grid grid-2" style="gap:40px">
+            <div><h2 class="h-sub" style="margin-bottom:20px">Included</h2><ul class="checklist yes">{t.includes.map((x) => <li><Icon name="check" size={18} />{x}</li>)}</ul></div>
+            <div><h2 class="h-sub" style="margin-bottom:20px">Not included</h2><ul class="checklist no">{t.excludes.map((x) => <li><Icon name="x" size={18} />{x}</li>)}</ul></div>
+          </div>
+        </div>
+
+        <div class="detail-block" id="reviews">
+          <h2 class="h-sub">What guests say</h2>
+          <div class="grid grid-2" style="margin-top:24px">{reviews.map((r) => <ReviewCard r={r} />)}</div>
+        </div>
+
+        <div class="detail-block" id="enquire">
+          <h2 class="h-sub">Enquire about this {kind}</h2>
+          <p class="muted" style="margin:12px 0 26px">Send us your dates and we'll reply within 24 hours with availability and a tailored quote.</p>
+          <div class="card"><EnquiryForm tour={t.slug} /></div>
+        </div>
+      </div>
+
+      <aside class="card aside-card" aria-label="Price and booking">
+        <div class="price"><small>From</small><strong>{money(fromPrice(t))}</strong> <span>per person</span></div>
+        <div class="aside-list">
+          <span><Icon name="clock" size={16} />{durationLabel(t)}</span>
+          <span><Icon name="users" size={16} />{t.group}</span>
+          <span><Icon name="pin" size={16} />{dests.map((d) => d.name.replace(/ National Park$/, "")).join(", ")}</span>
+          <span><Icon name="cal" size={16} />Best: {t.best}</span>
+        </div>
+        <a href="#enquire" class="btn btn-primary btn-block">Check availability</a>
+        <a href={waLink(`Hello Asili Trails, I'm interested in the ${t.title}.`)} class="btn btn-whatsapp btn-block" target="_blank" rel="noopener"><Icon name="whatsapp" size={18} />Ask on WhatsApp</a>
+        <p class="form-note" style="border-top:1px solid var(--border-light); padding-top:16px">Free quote · No payment needed to enquire · Fully customisable</p>
+      </aside>
+    </div>
+  </section>
+
+  {similar.length > 0 && (
+    <section class="section bg-warm">
+      <div class="container">
+        <div class="section-head"><div class="script">you may also like</div><h2 class="h-section">Similar trips</h2></div>
+        <div class="grid grid-3">{similar.map((s) => <TourCard tour={s} />)}</div>
+      </div>
+    </section>
+  )}
+</Base>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>("[data-toggle-days]");
+  btn?.addEventListener("click", () => {
+    const days = Array.from(document.querySelectorAll<HTMLDetailsElement>(".day"));
+    const open = !days.every((d) => d.open);
+    days.forEach((d) => (d.open = open));
+    btn.textContent = open ? "Collapse all" : "Expand all";
+  });
+  // Highlight the current section in the sticky anchor bar.
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>(".anchor-nav a"));
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) links.forEach((l) => l.classList.toggle("active", l.hash === `#${e.target.id}`));
+  }, { rootMargin: "-40% 0px -55% 0px" });
+  links.forEach((l) => { const el = document.querySelector(l.hash); if (el) io.observe(el); });
+</script>

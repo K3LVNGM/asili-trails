@@ -1,0 +1,61 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import SectionHead from "../components/SectionHead.astro";
+import CtaStrip from "../components/CtaStrip.astro";
+import Icon from "../components/Icon.astro";
+import { money } from "../data/site";
+import { TOURS, fromPrice } from "../data/tours";
+
+const tiers = [
+  { name: "Budget", range: "US$200 – 300", note: "per person per day", points: ["Camping or simple lodges outside the parks", "Private 4x4 and professional guide", "All park fees and meals", "Best value for the big parks"] },
+  { name: "Mid-range", range: "US$300 – 550", note: "per person per day", featured: true, points: ["Tented camps and lodges inside the parks", "Private 4x4 and experienced guide", "Better locations = more time with wildlife", "Our most popular level"] },
+  { name: "Luxury", range: "US$550+", note: "per person per day", points: ["Top camps in prime wildlife areas", "Fly-in options to save driving", "All-inclusive drinks and laundry", "Exceptional service and privacy"] },
+];
+const factors = [
+  ["users", "Group size", "Vehicle and guide costs are shared, so per-person prices fall as the group grows."],
+  ["cal", "Season", "June – October and Christmas are peak season. April – May is cheapest."],
+  ["lodge", "Accommodation", "The biggest variable. Location inside the park costs more but saves driving."],
+  ["plane", "Flights", "Flying between parks costs more than driving but saves whole days."],
+  ["coins", "Park fees", "Fixed by the government — around US$80 per person per day in the Serengeti."],
+  ["clock", "Length", "Longer trips cost more in total, but often less per day."],
+] as const;
+const examples = TOURS.filter((t) => t.category === "safari").sort((a, b) => fromPrice(a) - fromPrice(b));
+---
+<Base title="How much does a Tanzania safari cost?" description="Safari prices explained: budget, mid-range and luxury costs per day, what affects the price, and example trip prices." image="lodge" transparentHeader>
+  <PageHero title="Safari cost guide" eyebrow="clear, honest pricing" photo="lodge" crumbs={[["Home", "/"], ["Safari cost guide"]]} sub="What a Tanzania safari really costs, what drives the price, and how to get the most from your budget." />
+  <section class="section bg-warm">
+    <div class="container">
+      <SectionHead eyebrow="price levels" title="Three ways to travel" intro="Typical costs for a private safari, per person per day, for two people sharing, including park fees, guide, vehicle, meals and accommodation." />
+      <div class="grid grid-3">
+        {tiers.map((t) => (
+          <div class="card stack" style={`gap:16px; ${t.featured ? "outline:2px solid var(--gold-500)" : ""}`}>
+            {t.featured && <span class="badge badge-gold" style="align-self:flex-start">Most popular</span>}
+            <h3 class="h-sub">{t.name}</h3>
+            <div class="price"><strong>{t.range}</strong> <span>{t.note}</span></div>
+            <ul class="checklist yes">{t.points.map((p) => <li><Icon name="check" size={16} />{p}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <SectionHead eyebrow="what changes the price" title="Price factors" />
+      <div class="grid grid-3" style="gap:36px">{factors.map(([i, t, d]) => <div class="feature"><span class="icon-well"><Icon name={i} size={26} /></span><h3>{t}</h3><p>{d}</p></div>)}</div>
+    </div>
+  </section>
+  <section class="section bg-warm">
+    <div class="container narrow">
+      <SectionHead eyebrow="real examples" title="Example safari prices" />
+      <div class="table-wrap">
+        <table class="price-table">
+          <thead><tr><th>Safari</th><th>Days</th><th>From (pp)</th></tr></thead>
+          <tbody>{examples.map((t) => <tr><th scope="row"><a href={`/tours/${t.slug}/`} style="color:var(--gold-600)">{t.title}</a></th><td>{t.days}</td><td><strong>{money(fromPrice(t))}</strong></td></tr>)}</tbody>
+        </table>
+      </div>
+      <p class="form-note" style="margin-top:14px">"From" prices are the lowest per-person price (budget level, group of six). See each trip for prices by group size and level.</p>
+    </div>
+  </section>
+  <CtaStrip title="Get an exact price" text="Tell us your dates, group and preferred level and we'll send a precise quote within 24 hours." />
+</Base>

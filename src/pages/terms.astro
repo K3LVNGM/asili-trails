@@ -1,0 +1,17 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import { SITE } from "../data/site";
+---
+<Base title="Booking terms & conditions" image="greenHills" transparentHeader>
+  <PageHero title="Booking terms" photo="greenHills" minHeight={380} crumbs={[["Home", "/"], ["Terms"]]} />
+  <section class="section"><div class="container narrow prose">
+    <p><em>Template — please replace with your own terms, reviewed by your legal adviser, before taking bookings.</em></p>
+    <h2>1. Booking and deposit</h2><p>A booking is confirmed when we receive a 30% deposit and send written confirmation. The balance is due 60 days before departure. Bookings made within 60 days of travel require full payment.</p>
+    <h2>2. Prices</h2><p>Prices are per person in US dollars. They include the items listed as included for each trip. Government park fees and taxes may change; we will pass on any official increase.</p>
+    <h2>3. Cancellation by you</h2><p>Cancellation charges apply based on notice given: more than 60 days — deposit retained; 59–30 days — 50% of the trip cost; fewer than 30 days — 100%. We strongly recommend travel insurance with cancellation cover.</p>
+    <h2>4. Changes and cancellation by us</h2><p>We may need to change an itinerary for safety, weather or reasons beyond our control. We will offer a comparable alternative or a refund for services not provided.</p>
+    <h2>5. Insurance and health</h2><p>Travel insurance including medical evacuation is required. For Kilimanjaro, insurance must cover trekking to 6,000 m.</p>
+    <h2>6. Contact</h2><p>Questions about these terms: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+  </div></section>
+</Base>

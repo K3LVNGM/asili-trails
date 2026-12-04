@@ -1,0 +1,16 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import { SITE } from "../data/site";
+---
+<Base title="Privacy policy" image="greenHills" transparentHeader>
+  <PageHero title="Privacy policy" photo="greenHills" minHeight={380} crumbs={[["Home", "/"], ["Privacy"]]} />
+  <section class="section"><div class="container narrow prose">
+    <p><em>Template — please review with your legal adviser before publishing.</em></p>
+    <h2>What we collect</h2><p>When you send an enquiry we collect the details you give us: your name, email, phone number, country, travel dates, group size and trip preferences.</p>
+    <h2>How we use it</h2><p>We use your details only to respond to your enquiry, plan and operate your trip, and meet legal and accounting obligations. We share necessary details with lodges, airlines and park authorities only to deliver your booking.</p>
+    <h2>How long we keep it</h2><p>We keep enquiry details for up to two years, and booking records for as long as the law requires.</p>
+    <h2>Your rights</h2><p>You can ask to see, correct or delete your personal data at any time by emailing <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+    <h2>Cookies</h2><p>This website does not use advertising or tracking cookies.</p>
+  </div></section>
+</Base>

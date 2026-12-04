@@ -1,22 +1,63 @@
-# CODING AGENTS: READ THIS FIRST
+# Asili Trails — Tanzania safari website
 
-This is a **handoff bundle** from Claude Design (claude.ai/design).
+The website for Asili Trails, a tour operator based in Arusha. It covers safaris, Kilimanjaro climbs, Zanzibar holidays and day trips. It is built with [Astro](https://astro.build) as a static site and runs on **Cloudflare Pages**. Each push to GitHub triggers a new deploy.
 
-A user mocked up designs in HTML/CSS/JS using an AI design tool, then exported this bundle so a coding agent can implement the designs for real.
+## Run it locally
 
-## What you should do — IMPORTANT
+```bash
+nvm use            # Node 22 (see .nvmrc)
+npm install
+npm run dev        # http://localhost:4321
+npm run build      # writes the static site to dist/
+npx wrangler pages dev dist   # serves dist/ with the /api/enquiry function, like production
+```
 
-**Read `website-structure-design/project/contact.html` in full.** The user had this file open when they triggered the handoff, so it's almost certainly the primary design they want built. Read it top to bottom — don't skim. Then **follow its imports**: open every file it pulls in (shared components, CSS, scripts) so you understand how the pieces fit together before you start implementing.
+## Where to edit content
 
-**If anything is ambiguous, ask the user to confirm before you start implementing.** It's much cheaper to clarify scope up front than to build the wrong thing.
+Most of the content lives in plain TypeScript data files, so most changes don't touch the page templates.
 
-## About the design files
+| What | File |
+| --- | --- |
+| Company name, phone, WhatsApp, email, address, social links | `src/data/site.ts` |
+| Tours: itineraries, prices, inclusions, galleries | `src/data/tours.ts` |
+| Safari styles, destinations, reviews, FAQs | `src/data/catalog.ts` |
+| Blog posts | `src/data/posts.ts` |
+| Photos | `src/data/photos.ts` |
+| Colours, fonts, spacing | `src/styles/tokens.css` |
+| Old URL redirects, security headers | `public/_redirects`, `public/_headers` |
 
-The design medium is **HTML/CSS/JS** — these are prototypes, not production code. Your job is to **recreate them pixel-perfectly** in whatever technology makes sense for the target codebase (React, Vue, native, whatever fits). Match the visual output; don't copy the prototype's internal structure unless it happens to fit.
+A new tour gets its own page at `/tours/<slug>/`. It is also added automatically to the tour list, its filters, the related destination and style pages, and the sitemap.
 
-**Don't render these files in a browser or take screenshots unless the user asks you to.** Everything you need — dimensions, colors, layout rules — is spelled out in the source. Read the HTML and CSS directly; a screenshot won't tell you anything they don't.
+**Before launch, replace the placeholders.** Search the code for `TODO`. The placeholders are:
+- the contact details in `site.ts`
+- the team in `about.astro`
+- the sample reviews in `catalog.ts`
 
-## Bundle contents
+The photos are hot-linked from Unsplash. To use your own, put the files in `public/images/` and set their paths (for example `"/images/serengeti.jpg"`) in `photos.ts`.
 
-- `website-structure-design/README.md` — this file
-- `website-structure-design/project/` — the `Website structure design` project files (HTML prototypes, assets, components)
+## Enquiry form
+
+The enquiry form and the trip planner both send to the Pages Function `functions/api/enquiry.ts`. Set these in Cloudflare (**Pages → asili-trails → Settings → Variables and Secrets**):
+
+| Variable | Purpose |
+| --- | --- |
+| `RESEND_API_KEY` (secret) | [Resend](https://resend.com) API key, used to email each enquiry |
+| `ENQUIRY_TO` | Where enquiries go, e.g. `bookings@yourdomain.com` (separate several with commas) |
+| `ENQUIRY_FROM` | Verified sender, e.g. `Asili Trails <web@yourdomain.com>` |
+| `ENQUIRIES` (KV binding, optional) | Also stores each enquiry in a KV namespace as a backup |
+| `SITE_URL` (build variable) | The production domain, used for canonical URLs and the sitemap |
+
+If neither email nor KV is configured, the form tells visitors to contact you by email or WhatsApp instead. It never claims to have sent a message it could not deliver.
+
+## Deploying
+
+The Cloudflare Pages project `asili-trails` is connected to this repository:
+- **Build command:** `npm run build`
+- **Output directory:** `dist`
+- **Production branch:** `main`
+
+Every other branch gets its own preview URL. A merge to `main` publishes the site to production.
+
+## Design reference
+
+`design-prototype/` holds the original HTML design mock-ups and the Savera design system they use. It is kept for reference only and is not deployed.

@@ -1,0 +1,48 @@
+---
+import Logo from "./Logo.astro";
+import Icon from "./Icon.astro";
+import { SITE, waLink } from "../data/site";
+import { DESTINATIONS } from "../data/catalog";
+
+const cols: [string, [string, string][]][] = [
+  ["Safaris & treks", [["All tours", "/tours/"], ["Great Migration", "/safaris/migration/"], ["Honeymoon", "/safaris/honeymoon/"], ["Family safaris", "/safaris/family/"], ["Kilimanjaro", "/kilimanjaro/"], ["Zanzibar", "/zanzibar/"], ["Day trips", "/safaris/day-trips/"]]],
+  ["Destinations", DESTINATIONS.map((d) => [d.name.replace(/ National Park$/, ""), `/destinations/${d.slug}/`])],
+  ["Company", [["About us", "/about/"], ["Reviews", "/reviews/"], ["Travel guide & FAQ", "/travel-guide/"], ["Safari cost guide", "/safari-cost/"], ["Blog", "/blog/"], ["Contact", "/contact/"]]],
+];
+const social = Object.entries(SITE.social).filter(([, v]) => v);
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-col" style="gap:18px">
+        <span style="color:#fff"><Logo width={210} /></span>
+        <p style="font: var(--body-sm); max-width: 34ch">Tailor-made Tanzania safaris, Kilimanjaro climbs and Zanzibar holidays — planned and guided by our own team in Arusha.</p>
+        <div class="script" style="color: var(--gold-300)">rooted in the wild</div>
+        {social.length > 0 && (
+          <div class="socials">
+            {social.map(([k, v]) => <a href={v} target="_blank" rel="noopener" aria-label={k}><Icon name={k === "instagram" ? "instagram" : k === "facebook" ? "facebook" : "star"} size={18} /></a>)}
+          </div>
+        )}
+      </div>
+      {cols.map(([h, items]) => (
+        <div class="foot-col">
+          <h2>{h}</h2>
+          {items.map(([l, href]) => <a href={href}>{l}</a>)}
+        </div>
+      ))}
+      <div class="foot-col foot-contact">
+        <h2>Talk to us</h2>
+        <a href={SITE.phoneHref}><Icon name="phone" size={16} />{SITE.phone}</a>
+        <a href={waLink()} target="_blank" rel="noopener"><Icon name="whatsapp" size={16} />WhatsApp</a>
+        <a href={`mailto:${SITE.email}`}><Icon name="mail" size={16} />{SITE.email}</a>
+        <span><Icon name="pin" size={16} />{SITE.address}</span>
+        <span><Icon name="clock" size={16} />{SITE.hours}</span>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© {year} {SITE.name}. All prices in US dollars.</span>
+      <nav aria-label="Legal"><a href="/privacy/">Privacy</a><a href="/terms/">Booking terms</a></nav>
+    </div>
+  </div>
+</footer>

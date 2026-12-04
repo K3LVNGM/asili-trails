@@ -1,0 +1,67 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import SectionHead from "../components/SectionHead.astro";
+import CtaStrip from "../components/CtaStrip.astro";
+import Icon from "../components/Icon.astro";
+import { img } from "../data/photos";
+
+const values = [
+  ["compass", "Local and independent", "We're based in Arusha and plan every trip ourselves — no middlemen."],
+  ["users", "Private, flexible trips", "Your own vehicle and guide, so the day runs on your schedule."],
+  ["shield", "Honest pricing", "Clear quotes that list exactly what's included. No surprises."],
+  ["leaf", "Responsible travel", "Fair wages, local suppliers and respect for wildlife and communities."],
+] as const;
+// TODO: replace with your real team (names, roles, photos).
+const team = [
+  ["Your name", "Founder & safari planner", "Add a short bio about your background and why you started Asili Trails."],
+  ["Team member", "Head guide", "Add years of guiding experience, languages and specialities."],
+  ["Team member", "Kilimanjaro operations", "Add mountain experience and certifications."],
+];
+---
+<Base title="About us" description="Asili Trails is a local Tanzanian safari company in Arusha planning private safaris, Kilimanjaro climbs and Zanzibar holidays." image="lions" transparentHeader>
+  <PageHero title="About Asili Trails" eyebrow="rooted in the wild" photo="lions" crumbs={[["Home", "/"], ["About"]]} sub="A local team in Arusha, planning trips we'd want to take ourselves." />
+  <section class="section">
+    <div class="container split even" style="gap:64px">
+      <div class="stack" style="gap:18px">
+        <div class="script">our story</div>
+        <h2 class="h-section">Asili means origin</h2>
+        <p class="lead">Tanzania is where we come from, and showing it to visitors is what we love. We started Asili Trails to offer private, well-run trips at fair prices, planned by people who know the parks and the mountain first-hand.</p>
+        <p>We handle everything ourselves — from your first enquiry to the airport transfer home — so there's always one team responsible for your trip, and always someone to call.</p>
+      </div>
+      <div class="media" style="aspect-ratio:4/5; overflow:hidden; border-radius:var(--radius-md)"><img src={img("heroJeep", 1000)} alt="Safari vehicle at sunset" loading="lazy" style="width:100%;height:100%;object-fit:cover" /></div>
+    </div>
+  </section>
+  <section class="section bg-dark">
+    <div class="container">
+      <SectionHead eyebrow="what we stand for" title="How we work" />
+      <div class="grid grid-4">{values.map(([i, t, d]) => <div class="feature"><span class="icon-well"><Icon name={i} size={28} /></span><h3>{t}</h3><p>{d}</p></div>)}</div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <SectionHead eyebrow="the people behind your trip" title="Meet the team" />
+      <div class="grid grid-3">
+        {team.map(([n, r, b]) => (
+          <div class="card stack" style="gap:12px; align-items:center; text-align:center">
+            <span class="avatar" style="width:96px;height:96px;font-size:28px">{n.split(" ").map((w) => w[0]).join("")}</span>
+            <h3 class="h-card">{n}</h3><div class="eyebrow">{r}</div><p class="muted" style="font: var(--body-sm)">{b}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="section bg-warm" id="responsible">
+    <div class="container narrow prose">
+      <SectionHead eyebrow="travel that gives back" title="Responsible travel" left />
+      <p>Tourism pays for much of Tanzania's conservation. Park and conservation fees from every trip go directly to the protected areas you visit. Beyond that, we:</p>
+      <ul>
+        <li>pay guides, porters and cooks fairly, and follow porter-welfare guidelines on Kilimanjaro (fair wages, proper gear, legal loads);</li>
+        <li>use locally owned suppliers, lodges and restaurants wherever we can;</li>
+        <li>ask guides to keep a respectful distance from wildlife and avoid crowding sightings;</li>
+        <li>carry all rubbish off the mountain and out of the parks.</li>
+      </ul>
+    </div>
+  </section>
+  <CtaStrip />
+</Base>

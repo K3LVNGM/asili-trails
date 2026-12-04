@@ -1,0 +1,29 @@
+---
+import Icon from "./Icon.astro";
+import { img, srcset } from "../data/photos";
+import { money } from "../data/site";
+import { type Tour, fromPrice, durationLabel, CATEGORY_LABEL } from "../data/tours";
+import { DESTINATIONS } from "../data/catalog";
+interface Props { tour: Tour }
+const { tour: t } = Astro.props;
+const region = t.destinations.map((d) => DESTINATIONS.find((x) => x.slug === d)?.name.replace(/ National Park$/, "")).filter(Boolean).slice(0, 3).join(" · ");
+---
+<a href={`/tours/${t.slug}/`} class="tour-card"
+  data-tour data-category={t.category} data-days={t.days} data-styles={t.styles.join(" ")} data-dests={t.destinations.join(" ")} data-price={fromPrice(t)}>
+  <div class="media">
+    <img src={img(t.photo, 800)} srcset={srcset(t.photo, [480, 800, 1100])} sizes="(max-width: 640px) 100vw, (max-width: 1180px) 50vw, 25vw" alt={t.title} loading="lazy" />
+    <div class="badges">
+      <span class="badge badge-glass">{CATEGORY_LABEL[t.category]}</span>
+      {t.badge && <span class="badge badge-gold">{t.badge}</span>}
+    </div>
+  </div>
+  <div class="body">
+    <div class="region">{region}</div>
+    <h3>{t.title}</h3>
+    <p>{t.summary}</p>
+    <div class="meta">
+      <span class="dur"><Icon name="clock" size={15} />{durationLabel(t)}</span>
+      <span class="price"><small>From</small><strong>{money(fromPrice(t))}</strong> <span>pp</span></span>
+    </div>
+  </div>
+</a>

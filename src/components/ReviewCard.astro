@@ -1,0 +1,14 @@
+---
+import Stars from "./Stars.astro";
+interface Props { r: { name: string; place: string; trip: string; rating: number; date: string; text: string } }
+const { r } = Astro.props;
+const initials = r.name.replace(/^The /, "").split(/[\s&]+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("");
+---
+<figure class="review">
+  <Stars value={r.rating} />
+  <blockquote>“{r.text}”</blockquote>
+  <figcaption class="who">
+    <span class="avatar" aria-hidden="true">{initials}</span>
+    <span><strong>{r.name}</strong><span>{r.place} · {r.trip} · {r.date}</span></span>
+  </figcaption>
+</figure>

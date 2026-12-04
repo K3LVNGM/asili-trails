@@ -1,0 +1,117 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import TourCard from "../../components/TourCard.astro";
+import CtaStrip from "../../components/CtaStrip.astro";
+import { TOURS, CATEGORY_LABEL, type Category } from "../../data/tours";
+import { STYLES, DESTINATIONS } from "../../data/catalog";
+
+const cats = Object.entries(CATEGORY_LABEL) as [Category, string][];
+---
+<Base title="All Tanzania Tours & Safaris" description={`Browse ${TOURS.length} private Tanzania safaris, Kilimanjaro climbs, Zanzibar holidays and day trips. Filter by style, destination and length.`} image="elephantPlains" transparentHeader>
+  <PageHero title="Tours & safaris" eyebrow="find your journey" photo="elephantPlains" crumbs={[["Home", "/"], ["Tours"]]} sub="Every trip is private and can be tailored. Use the filters to narrow things down, or ask us to design something from scratch." />
+
+  <section class="section bg-warm">
+    <div class="container">
+      <div class="chips" role="group" aria-label="Trip type">
+        <button type="button" class="chip" data-cat="">All</button>
+        {cats.map(([v, l]) => <button type="button" class="chip" data-cat={v}>{l}</button>)}
+      </div>
+      <form class="filters" data-filters onsubmit="return false">
+        <div class="field">
+          <label for="f-style">Experience</label>
+          <select class="select" id="f-style" name="style">
+            <option value="">Any</option>
+            {STYLES.map((s) => <option value={s.slug}>{s.name}</option>)}
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-dest">Destination</label>
+          <select class="select" id="f-dest" name="dest">
+            <option value="">Anywhere</option>
+            {DESTINATIONS.map((d) => <option value={d.slug}>{d.name}</option>)}
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-dur">Duration</label>
+          <select class="select" id="f-dur" name="duration">
+            <option value="">Any length</option>
+            <option value="short">1 – 4 days</option>
+            <option value="mid">5 – 7 days</option>
+            <option value="long">8+ days</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-sort">Sort by</label>
+          <select class="select" id="f-sort" name="sort">
+            <option value="">Recommended</option>
+            <option value="price">Price: low to high</option>
+            <option value="price-desc">Price: high to low</option>
+            <option value="days">Duration: shortest first</option>
+          </select>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" data-reset style="height:50px">Reset</button>
+      </form>
+      <p class="muted" style="margin-bottom:22px" aria-live="polite" data-count>{TOURS.length} trips</p>
+      <div class="grid grid-3" data-grid>
+        {TOURS.map((t) => <TourCard tour={t} />)}
+      </div>
+      <div class="empty" data-empty hidden>
+        <p>No trips match those filters — but we can build one that does.</p>
+        <p style="margin-top:16px"><a href="/plan-your-trip/" class="btn btn-primary">Design a custom trip</a></p>
+      </div>
+    </div>
+  </section>
+  <CtaStrip title="Can't find the right trip?" text="Tell us what you have in mind and we'll design an itinerary around you — free and without obligation." />
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("[data-filters]")!;
+  const grid = document.querySelector<HTMLElement>("[data-grid]")!;
+  const cards = Array.from(grid.querySelectorAll<HTMLElement>("[data-tour]"));
+  const chips = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-cat]"));
+  const count = document.querySelector("[data-count]")!;
+  const empty = document.querySelector<HTMLElement>("[data-empty]")!;
+  const params = new URLSearchParams(location.search);
+  let cat = params.get("category") || "";
+  for (const k of ["style", "dest", "duration", "sort"]) {
+    const el = form.elements.namedItem(k) as HTMLSelectElement;
+    if (params.get(k)) el.value = params.get(k)!;
+  }
+  const inRange = (d: number, r: string) => !r || (r === "short" ? d <= 4 : r === "mid" ? d >= 5 && d <= 7 : d >= 8);
+
+  function apply(push = true) {
+    const v = (k: string) => (form.elements.namedItem(k) as HTMLSelectElement).value;
+    const style = v("style"), dest = v("dest"), dur = v("duration"), sort = v("sort");
+    let shown = 0;
+    for (const c of cards) {
+      const ok = (!cat || c.dataset.category === cat)
+        && (!style || c.dataset.styles!.split(" ").includes(style))
+        && (!dest || c.dataset.dests!.split(" ").includes(dest))
+        && inRange(Number(c.dataset.days), dur);
+      c.hidden = !ok;
+      if (ok) shown++;
+    }
+    const sorted = [...cards].sort((a, b) => {
+      const n = (el: HTMLElement, k: string) => Number(el.dataset[k]);
+      if (sort === "price") return n(a, "price") - n(b, "price");
+      if (sort === "price-desc") return n(b, "price") - n(a, "price");
+      if (sort === "days") return n(a, "days") - n(b, "days");
+      return cards.indexOf(a) - cards.indexOf(b);
+    });
+    sorted.forEach((c) => grid.appendChild(c));
+    chips.forEach((ch) => ch.classList.toggle("active", ch.dataset.cat === cat));
+    count.textContent = `${shown} trip${shown === 1 ? "" : "s"}`;
+    empty.hidden = shown > 0;
+    if (push) {
+      const q = new URLSearchParams();
+      if (cat) q.set("category", cat);
+      for (const [k, val] of [["style", style], ["dest", dest], ["duration", dur], ["sort", sort]]) if (val) q.set(k, val);
+      history.replaceState(null, "", q.toString() ? `?${q}` : location.pathname);
+    }
+  }
+  form.addEventListener("change", () => apply());
+  chips.forEach((ch) => ch.addEventListener("click", () => { cat = ch.dataset.cat || ""; apply(); }));
+  document.querySelector("[data-reset]")!.addEventListener("click", () => { form.reset(); cat = ""; apply(); });
+  apply(false);
+</script>
