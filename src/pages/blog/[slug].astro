@@ -10,7 +10,7 @@ export function getStaticPaths() {
 interface Props { p: Post }
 const { p } = Astro.props;
 const more = POSTS.filter((x) => x.slug !== p.slug).slice(0, 3);
-const jsonLd = { "@context": "https://schema.org", "@type": "BlogPosting", headline: p.title, datePublished: p.date, image: img(p.photo, 1200), description: p.excerpt, author: { "@type": "Organization", name: "Asili Trails" } };
+const jsonLd = { "@context": "https://schema.org", "@type": "BlogPosting", headline: p.title, datePublished: p.date, image: img(p.photo, 1200), description: p.excerpt, author: { "@type": "Organization", name: "Arusha Vista Tours" } };
 ---
 <Base title={p.title} description={p.excerpt} image={p.photo} transparentHeader jsonLd={jsonLd}>
   <PageHero title={p.title} photo={p.photo} crumbs={[["Home", "/"], ["Blog", "/blog/"], [p.cat]]}>
