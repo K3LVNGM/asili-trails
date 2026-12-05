@@ -32,3 +32,7 @@ Each comes in `color` (light backgrounds), `reverse` (dark backgrounds), `mono-d
 - `arusha-vista-monogram-*` — "AV" from the traced letters, with the sun rising in the V: `square` and `circle` (green tile, for app icons and social avatars), `cream`, plus transparent `color` and `reverse`
 
 The favicon set (`favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`) is the square monogram.
+
+## Early concept (superseded)
+
+`early-concept/` holds an earlier logo idea: an arched window with a peak, sun and acacia. It also holds a brand-guidelines PDF built around that logo. Both were made before the supplied logo above existed. They are kept for reference only; use the files in `public/brand/` instead.

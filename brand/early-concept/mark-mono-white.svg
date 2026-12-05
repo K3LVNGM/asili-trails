@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Arusha Vista Tours">
+<g><defs><clipPath id="m-markw"><path d="M18 104V56a42 42 0 0 1 84 0v48z"/></clipPath><mask id="m-markwm"><rect width="120" height="120" fill="#fff"/><path d="M64 51 L70 48 L76 51 L73 55 L70 52.5 L67 56 Z" fill="#000"/><path d="M14 96 L40 70 L47 64 L52 66 L64 51 L70 48 L76 51 L94 72 L112 88" fill="none" stroke="#000" stroke-width="5"/></mask></defs>
+<g clip-path="url(#m-markw)"><circle cx="58" cy="57" r="17" fill="#FFFFFF" mask="url(#m-markwm)"/><path d="M14 96 L40 70 L47 64 L52 66 L64 51 L70 48 L76 51 L94 72 L112 88 V120 H0 Z" fill="#FFFFFF" mask="url(#m-markwm)"/></g>
+<path d="M18 104V56a42 42 0 0 1 84 0v48" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/><line x1="10" y1="104" x2="110" y2="104" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/></g>
+</svg>

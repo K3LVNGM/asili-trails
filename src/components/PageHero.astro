@@ -1,21 +1,60 @@
 ---
+// Inner-page hero, styled like the home hero: full-bleed photo, centred script eyebrow,
+// large light heading, lead text, action buttons and trust badges.
+import Icon from "./Icon.astro";
 import { img, srcset } from "../data/photos";
-interface Props { title: string; eyebrow?: string; sub?: string; photo: string; crumbs?: [string, string?][]; centered?: boolean; minHeight?: number }
-const { title, eyebrow, sub, photo, crumbs, centered = false, minHeight } = Astro.props;
+import { waLink } from "../data/site";
+
+type Action = { label: string; href: string; kind?: "primary" | "ghost"; icon?: "whatsapp" | "arrowRight"; external?: boolean };
+interface Props {
+  title: string;
+  eyebrow?: string;
+  sub?: string;
+  photo: string;
+  crumbs?: [string, string?][];
+  minHeight?: number;
+  /** Buttons under the text. Defaults to "Plan my trip" + WhatsApp; pass [] for none. */
+  actions?: Action[];
+  /** Trust badges row, as on the home page. */
+  badges?: boolean;
+  /** Short hero for legal pages and the like: no buttons or badges. */
+  compact?: boolean;
+}
+const { title, eyebrow, sub, photo, crumbs, minHeight, compact = false } = Astro.props;
+const actions: Action[] = Astro.props.actions ?? (compact ? [] : [
+  { label: "Plan my trip", href: "/plan-your-trip/", kind: "primary" },
+  { label: "WhatsApp us", href: waLink(), kind: "ghost", icon: "whatsapp", external: true },
+]);
+const badges = Astro.props.badges ?? !compact;
 ---
-<section class:list={["page-hero", { centered }]} style={minHeight ? `min-height:${minHeight}px` : undefined}>
+<section class:list={["page-hero", { compact }]} style={minHeight ? `min-height:${minHeight}px` : undefined}>
   <img class="page-hero-img" src={img(photo, 1600)} srcset={srcset(photo, [800, 1200, 1600, 2200])} sizes="100vw" alt="" fetchpriority="high" />
-  <div class="container">
-    <div class="page-hero-inner">
-      {crumbs && (
-        <nav class="crumbs" aria-label="Breadcrumb">
-          {crumbs.map(([l, h], i) => <>{i > 0 && <span aria-hidden="true">/</span>}{h ? <a href={h}>{l}</a> : <span aria-current="page">{l}</span>}</>)}
-        </nav>
-      )}
-      {eyebrow && <div class="script">{eyebrow}</div>}
-      <h1>{title}</h1>
-      {sub && <p>{sub}</p>}
-      <slot />
-    </div>
+  <div class="page-hero-inner">
+    {crumbs && (
+      <nav class="crumbs" aria-label="Breadcrumb">
+        {crumbs.map(([l, h], i) => <>{i > 0 && <span aria-hidden="true">/</span>}{h ? <a href={h}>{l}</a> : <span aria-current="page">{l}</span>}</>)}
+      </nav>
+    )}
+    <slot name="top" />
+    {eyebrow && <div class="script">{eyebrow}</div>}
+    <h1>{title}</h1>
+    {sub && <p class="lead">{sub}</p>}
+    <slot />
+    {actions.length > 0 && (
+      <div class="row center page-hero-actions">
+        {actions.map((a) => (
+          <a href={a.href} class:list={["btn btn-lg", a.kind === "ghost" ? "btn-ghost-light" : "btn-primary"]} target={a.external ? "_blank" : undefined} rel={a.external ? "noopener" : undefined}>
+            {a.icon && <Icon name={a.icon} size={18} />}{a.label}
+          </a>
+        ))}
+      </div>
+    )}
+    {badges && (
+      <div class="hero-badges">
+        <span><Icon name="users" size={16} />Private trips</span>
+        <span><Icon name="clock" size={16} />Reply within 24h</span>
+        <span><Icon name="pin" size={16} />Based in Arusha</span>
+      </div>
+    )}
   </div>
 </section>
