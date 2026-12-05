@@ -1,4 +1,4 @@
-/* Asili Trails — global styles built on the Savera tokens (original Savanna palette). */
+/* Arusha Vista Tours — global styles built on the Savera tokens (original Savanna palette). */
 @import "./tokens.css";
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -45,6 +45,8 @@ p { margin: 0; }
 .grid-4 { grid-template-columns: repeat(4, 1fr); }
 .split { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 56px; align-items: start; }
 .split.even { grid-template-columns: 1fr 1fr; align-items: center; }
+/* Let grid children shrink below their content width so wide items (tables, nowrap rows) scroll inside their own wrapper instead of widening the page. */
+.grid > *, .split > *, .form-grid > * { min-width: 0; }
 .stack { display: flex; flex-direction: column; gap: 16px; }
 .row { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
 .center { text-align: center; justify-content: center; }
@@ -372,7 +374,7 @@ p { margin: 0; }
 @media (max-width: 1080px) {
   .main-nav, .nav-actions .nav-cta { display: none; }
   .burger { display: inline-flex; }
-  .split { grid-template-columns: 1fr; }
+  .split { grid-template-columns: minmax(0, 1fr); }
   .aside-card { position: static; }
   .facts { grid-template-columns: repeat(2, 1fr); }
 }

@@ -1,5 +1,4 @@
 ---
-import Logo from "./Logo.astro";
 import Icon from "./Icon.astro";
 import { SITE, waLink } from "../data/site";
 import { DESTINATIONS } from "../data/catalog";
@@ -16,9 +15,8 @@ const year = new Date().getFullYear();
   <div class="container">
     <div class="foot-grid">
       <div class="foot-col" style="gap:18px">
-        <span style="color:#fff"><Logo width={210} /></span>
+        <img src="/brand/arusha-vista-logo-reverse.svg" alt="Arusha Vista Tours" width="260" height="190" loading="lazy" style="display:block;width:260px;height:auto" />
         <p style="font: var(--body-sm); max-width: 34ch">Tailor-made Tanzania safaris, Kilimanjaro climbs and Zanzibar holidays — planned and guided by our own team in Arusha.</p>
-        <div class="script" style="color: var(--gold-300)">rooted in the wild</div>
         {social.length > 0 && (
           <div class="socials">
             {social.map(([k, v]) => <a href={v} target="_blank" rel="noopener" aria-label={k}><Icon name={k === "instagram" ? "instagram" : k === "facebook" ? "facebook" : "star"} size={18} /></a>)}
