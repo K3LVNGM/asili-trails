@@ -1,6 +1,6 @@
-# Asili Trails — Tanzania safari website
+# Arusha Vista Tours — Tanzania safari website
 
-The website for Asili Trails, a tour operator based in Arusha. It covers safaris, Kilimanjaro climbs, Zanzibar holidays and day trips. It is built with [Astro](https://astro.build) as a static site and runs on **Cloudflare Pages**. Each push to GitHub triggers a new deploy.
+The website for Arusha Vista Tours, a tour operator based in Arusha. It covers safaris, Kilimanjaro climbs, Zanzibar holidays and day trips. It is built with [Astro](https://astro.build) as a static site and runs on **Cloudflare Pages**. Each push to GitHub triggers a new deploy.
 
 ## Run it locally
 
@@ -43,7 +43,7 @@ The enquiry form and the trip planner both send to the Pages Function `functions
 | --- | --- |
 | `RESEND_API_KEY` (secret) | [Resend](https://resend.com) API key, used to email each enquiry |
 | `ENQUIRY_TO` | Where enquiries go, e.g. `bookings@yourdomain.com` (separate several with commas) |
-| `ENQUIRY_FROM` | Verified sender, e.g. `Asili Trails <web@yourdomain.com>` |
+| `ENQUIRY_FROM` | Verified sender, e.g. `Arusha Vista Tours <web@yourdomain.com>` |
 | `ENQUIRIES` (KV binding, optional) | Also stores each enquiry in a KV namespace as a backup |
 | `SITE_URL` (build variable) | The production domain, used for canonical URLs and the sitemap |
 

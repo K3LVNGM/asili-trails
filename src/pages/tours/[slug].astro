@@ -35,7 +35,7 @@ const jsonLd = {
   touristType: style?.name,
   itinerary: { "@type": "ItemList", itemListElement: t.itinerary.map((d, i) => ({ "@type": "ListItem", position: i + 1, name: d.title, description: d.text })) },
   offers: { "@type": "Offer", price: fromPrice(t), priceCurrency: "USD", availability: "https://schema.org/InStock", url: new URL(Astro.url.pathname, Astro.site).toString() },
-  provider: { "@type": "TravelAgency", name: "Asili Trails" },
+  provider: { "@type": "TravelAgency", name: "Arusha Vista Tours" },
 };
 const anchors = [["overview", "Overview"], ["itinerary", "Itinerary"], ["prices", "Prices"], ["included", "Included"], ["reviews", "Reviews"], ["enquire", "Enquire"]];
 ---
@@ -161,7 +161,7 @@ const anchors = [["overview", "Overview"], ["itinerary", "Itinerary"], ["prices"
           <span><Icon name="cal" size={16} />Best: {t.best}</span>
         </div>
         <a href="#enquire" class="btn btn-primary btn-block">Check availability</a>
-        <a href={waLink(`Hello Asili Trails, I'm interested in the ${t.title}.`)} class="btn btn-whatsapp btn-block" target="_blank" rel="noopener"><Icon name="whatsapp" size={18} />Ask on WhatsApp</a>
+        <a href={waLink(`Hello Arusha Vista Tours, I'm interested in the ${t.title}.`)} class="btn btn-whatsapp btn-block" target="_blank" rel="noopener"><Icon name="whatsapp" size={18} />Ask on WhatsApp</a>
         <p class="form-note" style="border-top:1px solid var(--border-light); padding-top:16px">Free quote · No payment needed to enquire · Fully customisable</p>
       </aside>
     </div>

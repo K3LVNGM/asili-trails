@@ -8,7 +8,7 @@
 interface Env {
   RESEND_API_KEY?: string;
   ENQUIRY_TO?: string; // where enquiries are sent, e.g. bookings@yourdomain.com
-  ENQUIRY_FROM?: string; // verified sender, e.g. "Asili Trails <web@yourdomain.com>"
+  ENQUIRY_FROM?: string; // verified sender, e.g. "Arusha Vista Tours <web@yourdomain.com>"
   ENQUIRIES?: KVNamespace;
 }
 
@@ -66,7 +66,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
         method: "POST",
         headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
         body: JSON.stringify({
-          from: env.ENQUIRY_FROM || "Asili Trails Website <onboarding@resend.dev>",
+          from: env.ENQUIRY_FROM || "Arusha Vista Tours Website <onboarding@resend.dev>",
           to: env.ENQUIRY_TO.split(",").map((s) => s.trim()),
           reply_to: clean.email,
           subject,
